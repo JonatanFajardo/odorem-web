@@ -1,0 +1,183 @@
+<div class="test" #inicio>
+
+  <!-- ==================== Introducción ==================== -->
+  <section class="intro entrar" *ngIf="estado === 'intro' && !sinDatos">
+    <div class="intro-copy">
+      <p class="eyebrow">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c.5 5.5 2.5 7.5 8 8-5.5.5-7.5 2.5-8 8-.5-5.5-2.5-7.5-8-8 5.5-.5 7.5-2.5 8-8Z" /></svg>
+        Test olfativo
+      </p>
+      <h1 #foco tabindex="-1">Descubre tu<br /><em>firma olfativa.</em></h1>
+      <p class="intro-texto">Seis preguntas rápidas sobre tus momentos, el ambiente que te atrae y las notas que te gustan. Con eso elegimos, de toda nuestra colección, las fragancias que mejor van contigo.</p>
+      <ul class="intro-datos">
+        <li><b>6</b><span>Preguntas</span></li>
+        <li><b>1 min</b><span>Para terminar</span></li>
+        <li><b>6</b><span>Recomendaciones</span></li>
+      </ul>
+      <div class="intro-acciones">
+        <button type="button" class="button button-dark" (click)="empezar()">Empezar el test
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+        </button>
+        <button type="button" class="text-link" *ngIf="ultimoResultado" (click)="verUltimoResultado()">
+          Ver mi último resultado<span *ngIf="fechaUltimo"> · {{ fechaUltimo }}</span>
+        </button>
+      </div>
+    </div>
+    <div class="intro-arte" aria-hidden="true">
+      <div class="burbuja burbuja-fresco"><span>Fresco</span><strong>Bergamota</strong></div>
+      <div class="burbuja burbuja-floral"><span>Floral</span><strong>Jazmín</strong></div>
+      <div class="burbuja burbuja-calido"><span>Cálido</span><strong>Vainilla</strong></div>
+      <div class="burbuja burbuja-amaderado"><span>Amaderado</span><strong>Sándalo</strong></div>
+      <p>¿Cuál es<br />la tuya?</p>
+    </div>
+  </section>
+
+  <!-- ==================== Preguntas ==================== -->
+  <section class="cuestionario" *ngIf="estado === 'preguntas'" aria-label="Test olfativo">
+    <div class="cuestionario-barra">
+      <button type="button" class="atras" (click)="atras()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M10 7l-5 5 5 5" /></svg>
+        Atrás
+      </button>
+      <ol class="pasos" aria-hidden="true">
+        <li *ngFor="let p of preguntas; let i = index" [class.hecho]="i < paso" [class.actual]="i === paso">{{ p.etiqueta }}</li>
+      </ol>
+      <p class="contador">Pregunta {{ paso + 1 }} de {{ total }}</p>
+    </div>
+    <div class="progreso" role="progressbar" aria-label="Progreso del test" aria-valuemin="1"
+      [attr.aria-valuemax]="total" [attr.aria-valuenow]="paso + 1"
+      [attr.aria-valuetext]="'Pregunta ' + (paso + 1) + ' de ' + total">
+      <span [style.width.%]="porcentaje"></span>
+    </div>
+
+    <!-- El *ngFor con un solo elemento recrea el bloque en cada paso y así se repite la transición -->
+    <div class="pregunta" *ngFor="let p of [pregunta]" [class.desde-atras]="direccion === 'atras'">
+      <div class="pregunta-texto">
+        <span class="pregunta-numero" aria-hidden="true">{{ paso + 1 | number:'2.0-0' }}</span>
+        <p class="eyebrow">{{ p.etiqueta }}</p>
+        <h1 #foco tabindex="-1" [id]="'pregunta-' + p.clave">{{ p.titulo }}</h1>
+        <p class="ayuda">{{ p.ayuda }}</p>
+      </div>
+
+      <div class="pregunta-opciones">
+        <div class="opciones" [class.opciones-tres]="p.opciones.length === 3" [class.opciones-multiple]="!!p.multiple"
+          role="group" [attr.aria-labelledby]="'pregunta-' + p.clave">
+          <button type="button" class="opcion" *ngFor="let o of p.opciones; let i = index"
+            [class.elegida]="estaElegida(p, o)" [attr.aria-pressed]="estaElegida(p, o)"
+            [style.animation-delay.ms]="80 + i * 45" (click)="elegir(p, o)">
+            <span class="opcion-icono" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                <path *ngFor="let d of o.icono" [attr.d]="d" />
+              </svg>
+            </span>
+            <span class="opcion-texto">
+              <strong>{{ o.titulo }}</strong>
+              <small>{{ o.descripcion }}</small>
+            </span>
+            <span class="opcion-marca" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="pregunta-acciones">
+          <ng-container *ngIf="respondida(p); else pista">
+            <button type="button" class="button button-dark" (click)="siguiente()">
+              <ng-container *ngIf="esUltima">Ver mis recomendaciones</ng-container>
+              <ng-container *ngIf="!esUltima && p.multiple && !respuestas.notas.length">Saltar esta pregunta</ng-container>
+              <ng-container *ngIf="!esUltima && !(p.multiple && !respuestas.notas.length)">Siguiente</ng-container>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+            </button>
+            <span class="seleccionadas" *ngIf="p.multiple && respuestas.notas.length">
+              {{ respuestas.notas.length }} {{ respuestas.notas.length === 1 ? 'elegida' : 'elegidas' }}
+            </span>
+          </ng-container>
+          <ng-template #pista><p class="pista">Elige una opción para continuar.</p></ng-template>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== Analizando ==================== -->
+  <section class="analizando entrar" *ngIf="estado === 'analizando'" role="status">
+    <div class="ondas" aria-hidden="true"><span></span><span></span><span></span></div>
+    <h1 #foco tabindex="-1">Buscando tus<br /><em>fragancias…</em></h1>
+    <p>Comparamos tus respuestas con la familia, las notas y la concentración de cada perfume de la colección.</p>
+  </section>
+
+  <!-- ==================== Resultados ==================== -->
+  <ng-container *ngIf="estado === 'resultados' && resultado">
+    <section class="resultado-header entrar">
+      <div>
+        <p class="eyebrow">Tu resultado<span *ngIf="fechaResultado"> · {{ fechaResultado }}</span></p>
+        <h1 #foco tabindex="-1">Tu perfil es<br /><em>{{ perfil }}.</em></h1>
+      </div>
+      <div class="resultado-resumen">
+        <p>{{ items.length === 1 ? 'Esta es la fragancia' : 'Estas son las ' + items.length + ' fragancias' }} de nuestra colección que mejor encajan con lo que buscas. Debajo de cada una te contamos por qué.</p>
+        <ul class="respuestas" aria-label="Tus respuestas">
+          <li *ngFor="let texto of resumen">{{ texto }}</li>
+        </ul>
+        <div class="resultado-acciones">
+          <a class="button button-dark" routerLink="/productos" [queryParams]="queryVerMas">Ver más como estas
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+          </a>
+          <button type="button" class="text-link" (click)="repetir()">Repetir test</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="resultado">
+      <ol class="resultado-grid">
+        <li *ngFor="let item of items; let i = index; trackBy: porId" class="entrar" [style.animation-delay.ms]="120 + i * 70">
+          <p class="resultado-puesto">
+            <span>{{ i + 1 | number:'2.0-0' }}</span>
+            {{ i === 0 ? 'Tu mejor coincidencia' : 'Coincidencia' }}
+          </p>
+          <app-product-card-v2 [producto]="item.producto"></app-product-card-v2>
+          <div class="porque" *ngIf="item.razones.length">
+            <p>Por qué te la recomendamos</p>
+            <ul>
+              <li *ngFor="let razon of item.razones">{{ razon }}</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+
+      <p class="resultado-nota">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" /></svg>
+        Guarda tus favoritas con el corazón o toca comparar en dos o tres para verlas lado a lado.
+      </p>
+    </section>
+  </ng-container>
+
+  <!-- ==================== Sin datos (la API aún no manda familias ni notas) ==================== -->
+  <section class="aviso entrar" *ngIf="estado === 'sin-datos' || (estado === 'intro' && sinDatos)">
+    <span class="aviso-icono" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 5.5 2.5 7.5 8 8-5.5.5-7.5 2.5-8 8-.5-5.5-2.5-7.5-8-8 5.5-.5 7.5-2.5 8-8Z" /></svg>
+    </span>
+    <p class="eyebrow">Test olfativo</p>
+    <h1 #foco tabindex="-1">Estamos afinando<br /><em>tu test.</em></h1>
+    <p>Nuestro equipo está terminando de cargar la familia olfativa y las notas de cada fragancia. Muy pronto podremos recomendarte perfumes a tu medida.</p>
+    <p>Mientras tanto, explora la colección: puedes buscar por nombre, marca o nota.</p>
+    <div class="aviso-acciones">
+      <a class="button button-dark" routerLink="/productos">Explorar la colección
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+      </a>
+      <button type="button" class="text-link" *ngIf="ultimoResultado" (click)="verUltimoResultado()">Ver mi último resultado</button>
+      <a class="text-link" routerLink="/faq" *ngIf="!ultimoResultado">Preguntas frecuentes</a>
+    </div>
+  </section>
+
+  <!-- ==================== Error de la API ==================== -->
+  <section class="aviso entrar" *ngIf="estado === 'error'">
+    <p class="eyebrow">Test olfativo</p>
+    <h1 #foco tabindex="-1">No pudimos cargar<br /><em>la colección.</em></h1>
+    <p>Tus respuestas siguen aquí. Revisa tu conexión e inténtalo de nuevo en un momento.</p>
+    <div class="aviso-acciones">
+      <button type="button" class="button button-dark" (click)="reintentar()">Intentar de nuevo
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" /></svg>
+      </button>
+      <button type="button" class="text-link" (click)="empezar()">Volver a empezar</button>
+    </div>
+  </section>
+</div>

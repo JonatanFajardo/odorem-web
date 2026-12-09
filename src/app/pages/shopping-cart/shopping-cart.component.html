@@ -1,196 +1,174 @@
-<!-- cart + summary -->
-<section class="bg-light my-5">
-    <div class="container">
-        <div class="row">
-            <!-- cart -->
-            <div class="col-lg-9">
-                <div class="card border shadow-0">
-                    <div class="m-4">
-                        <h4 class="card-title mb-4">Tu carrito de compras</h4>
-                        <div class="row gy-3 mb-4" *ngFor="let producto of productos">
-                            <div class="col-lg-5">
-                                <div class="me-lg-5">
-                                    <div class="d-flex">
-                                        <img [ngSrc]="producto.linkDocumento" class="border rounded me-3" width="188" height="188" />
-                                        <div class="">
-                                            <a href="#" class="nav-link">{{producto.nombre}}</a>
-                                            <p class="text-muted">Yellow, Jeans</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-2 col-sm-6 col-6 d-flex flex-row flex-lg-column flex-xl-row text-nowrap">
-                                <div class="">
-                                    {{producto.cantidad}}
-                                    <input type="number" class="me-4" [(ngModel)]="producto.cantidad">
-                                    <!-- <select style=" width: 100px; " class="form-select me-4 ">
-                                        <option>1</option>
-                                        <option>2</option>
-                                        <option>3</option>
-                                        <option>4</option>
-                                    </select> -->
-                                </div>
-                                <div class=" ">
-                                    
-                                    <small class="text-muted text-nowrap">{{producto.precio | currency:'HNL '}} / por item</small>
-                                </div>
-                            </div>
-                            <div class="col-lg col-sm-6 d-flex justify-content-sm-center justify-content-md-start justify-content-lg-center justify-content-xl-end mb-2 ">
-                                <div class="float-md-end ">
-                                    <a href="#! " class="btn btn-light border px-2 icon-hover-primary "><i class="fas fa-heart fa-lg px-1 text-secondary "></i></a>
-                                    <a class="btn btn-light border text-danger icon-hover-danger mx-2 " (click)="removeToCart(producto) "> Remove</a>
-                                </div>
-                            </div>
-                        </div>
-
-
-                    </div>
-
-                    <div class="border-top pt-4 mx-4 mb-4 ">
-                        <p><i class="fas fa-truck text-muted fa-lg "></i> Entrega gratuita dentro de 1-2 semanas</p>
-                        <p class="text-muted ">
-                            Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <!-- cart -->
-            <!-- summary -->
-            <div class="col-lg-3 ">
-                <!-- <div class="card mb-3 border shadow-0 ">
-                    <div class="card-body ">
-                        <form>
-                            <div class="form-group ">
-                                <label class="form-label ">Have coupon?</label>
-                                <div class="input-group ">
-                                    <input type="text " class="form-control border " name=" " placeholder="Coupon code " />
-                                    <button class="btn btn-light border ">Apply</button>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div> -->
-                <div class="card shadow-0 border ">
-                    <div class="card-body ">
-                        <div class="d-flex justify-content-between ">
-                            <p class="mb-2 ">Subtotal:</p>
-                            <p class="mb-2 ">L {{subtotal | currency:'HNL ' }}</p>
-                        </div>
-                        <div class="d-flex justify-content-between ">
-                            <p class="mb-2 ">Descuento:</p>
-                            <p class="mb-2 text-success ">0.00</p>
-                        </div>
-                        <div class="d-flex justify-content-between ">
-                            <p class="mb-2 ">Impuesto:</p>
-                            <p class="mb-2 ">0.00</p>
-                        </div>
-                        <hr />
-                        <div class="d-flex justify-content-between ">
-                            <p class="mb-2 ">Total:</p>
-                            <p class="mb-2 fw-bold">{{subtotal | currency:'HNL ' }}</p>
-
-                        </div>
-
-                        <div class="mt-3 ">
-                            <a href="# " class="btn btn-success w-100 shadow-0 mb-2 "> Make Purchase </a>
-                            <a href="# " class="btn btn-light w-100 border mt-2 "> Back to shop </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- summary -->
-        </div>
-    </div>
+<!-- Bolsa de compras con el diseño de la home (mockup/index.html). Checkout por WhatsApp, sin pasarela de pago. -->
+<section class="bolsa-header">
+  <div>
+    <p class="eyebrow">Tu bolsa</p>
+    <h1>Tu <em>selección.</em></h1>
+  </div>
+  <p class="bolsa-conteo" *ngIf="items.length">
+    <strong>{{ unidades }}</strong> {{ unidades === 1 ? 'producto' : 'productos' }}
+  </p>
 </section>
-<!-- cart + summary -->
-<section>
-    <div class="container my-5 ">
-        <header class="mb-4 ">
-            <h3>Recommended items</h3>
-        </header>
 
-        <div class="row ">
-            <div class="col-lg-3 col-md-6 col-sm-6 ">
-                <div class="card px-4 border shadow-0 mb-4 mb-lg-0 ">
-                    <div class="mask px-2 " style="height: 50px; ">
-                        <div class="d-flex justify-content-between ">
-                            <h6><span class="badge bg-danger pt-1 mt-3 ms-2 ">New</span></h6>
-                            <a href="# "><i class="fas fa-heart text-primary fa-lg float-end pt-3 m-2 "></i></a>
-                        </div>
-                    </div>
-                    <a href="# " class=" ">
-                        <img src="https://bootstrap-ecommerce.com/bootstrap5-ecommerce/images/items/7.webp " class="card-img-top rounded-2 " />
-                    </a>
-                    <div class="card-body d-flex flex-column pt-3 border-top ">
-                        <a href="# " class="nav-link ">Gaming Headset with Mic</a>
-                        <div class="price-wrap mb-2 ">
-                            <strong class=" ">$18.95</strong>
-                            <del class=" ">$24.99</del>
-                        </div>
-                        <div class="card-footer d-flex align-items-end pt-3 px-0 pb-0 mt-auto ">
-                            <a href="# " class="btn btn-outline-primary w-100 ">Add to cart</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6 col-sm-6 ">
-                <div class="card px-4 border shadow-0 mb-4 mb-lg-0 ">
-                    <div class="mask px-2 " style="height: 50px; ">
-                        <a href="# "><i class="fas fa-heart text-primary fa-lg float-end pt-3 m-2 "></i></a>
-                    </div>
-                    <a href="# " class=" ">
-                        <img src="https://bootstrap-ecommerce.com/bootstrap5-ecommerce/images/items/5.webp " class="card-img-top rounded-2 " />
-                    </a>
-                    <div class="card-body d-flex flex-column pt-3 border-top ">
-                        <a href="# " class="nav-link ">Apple Watch Series 1 Sport </a>
-                        <div class="price-wrap mb-2 ">
-                            <strong class=" ">$120.00</strong>
-                        </div>
-                        <div class="card-footer d-flex align-items-end pt-3 px-0 pb-0 mt-auto ">
-                            <a href="# " class="btn btn-outline-primary w-100 ">Add to cart</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6 col-sm-6 ">
-                <div class="card px-4 border shadow-0 ">
-                    <div class="mask px-2 " style="height: 50px; ">
-                        <a href="# "><i class="fas fa-heart text-primary fa-lg float-end pt-3 m-2 "></i></a>
-                    </div>
-                    <a href="# " class=" ">
-                        <img src="https://bootstrap-ecommerce.com/bootstrap5-ecommerce/images/items/9.webp " class="card-img-top rounded-2 " />
-                    </a>
-                    <div class="card-body d-flex flex-column pt-3 border-top ">
-                        <a href="# " class="nav-link ">Men's Denim Jeans Shorts</a>
-                        <div class="price-wrap mb-2 ">
-                            <strong class=" ">$80.50</strong>
-                        </div>
-                        <div class="card-footer d-flex align-items-end pt-3 px-0 pb-0 mt-auto ">
-                            <a href="# " class="btn btn-outline-primary w-100 ">Add to cart</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6 col-sm-6 ">
-                <div class="card px-4 border shadow-0 ">
-                    <div class="mask px-2 " style="height: 50px; ">
-                        <a href="# "><i class="fas fa-heart text-primary fa-lg float-end pt-3 m-2 "></i></a>
-                    </div>
-                    <a href="# " class=" ">
-                        <img src="https://bootstrap-ecommerce.com/bootstrap5-ecommerce/images/items/10.webp " class="card-img-top rounded-2 " />
-                    </a>
-                    <div class="card-body d-flex flex-column pt-3 border-top ">
-                        <a href="# " class="nav-link ">Mens T-shirt Cotton Base Layer Slim fit </a>
-                        <div class="price-wrap mb-2 ">
-                            <strong class=" ">$13.90</strong>
-                        </div>
-                        <div class="card-footer d-flex align-items-end pt-3 px-0 pb-0 mt-auto ">
-                            <a href="# " class="btn btn-outline-primary w-100 ">Add to cart</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<p class="visually-hidden" role="status" aria-live="polite">{{ anuncio }}</p>
+
+<section class="bolsa" *ngIf="items.length; else vacia">
+  <div class="bolsa-principal">
+    <h2 class="visually-hidden" id="titulo-bolsa" tabindex="-1">Productos en tu bolsa</h2>
+
+    <ul class="items">
+      <li class="item" *ngFor="let item of items; trackBy: porClave">
+        <a class="item-img" [routerLink]="['/productos-detalle', item.idProducto]" tabindex="-1" aria-hidden="true">
+          <img *ngIf="item.linkDocumento && !imagenesFallidas.has(item.clave); else sinImagen"
+            [src]="item.linkDocumento" alt="" loading="lazy" (error)="imagenesFallidas.add(item.clave)" />
+          <ng-template #sinImagen><span class="img-fallback">{{ inicial(item.nombre) }}</span></ng-template>
+        </a>
+
+        <div class="item-info">
+          <p class="item-marca" *ngIf="item.marca">{{ item.marca }}</p>
+          <h3><a [routerLink]="['/productos-detalle', item.idProducto]">{{ item.nombre }}</a></h3>
+          <p class="item-variante">{{ etiquetaVariante(item.variante) }}</p>
+          <p class="item-unitario">{{ item.precioUnitario | currency:'HNL ':'symbol':'1.0-2' }} c/u</p>
         </div>
-    </div>
+
+        <div class="item-cantidad" role="group" [attr.aria-label]="'Cantidad de ' + item.nombre">
+          <button type="button" (click)="restar(item)" [disabled]="item.cantidad <= 1"
+            [attr.aria-label]="'Quitar una unidad de ' + item.nombre">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14" /></svg>
+          </button>
+          <span class="item-cantidad-valor">{{ item.cantidad }}</span>
+          <button type="button" (click)="sumar(item)" [disabled]="item.cantidad >= 99"
+            [attr.aria-label]="'Agregar una unidad de ' + item.nombre">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg>
+          </button>
+        </div>
+
+        <p class="item-total">
+          <span class="visually-hidden">Total de la línea: </span>{{ item.precioUnitario * item.cantidad | currency:'HNL ':'symbol':'1.0-2' }}
+        </p>
+
+        <button type="button" class="item-quitar" (click)="quitar(item)" [attr.aria-label]="'Quitar ' + item.nombre + ' de la bolsa'">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          <span>Quitar</span>
+        </button>
+      </li>
+    </ul>
+
+    <a class="text-link seguir" routerLink="/productos">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M10 7l-5 5 5 5" /></svg>
+      Seguir explorando
+    </a>
+
+    <!-- Checkout: los datos viajan en el mensaje de WhatsApp -->
+    <form id="checkout" class="checkout" #formulario="ngForm" (ngSubmit)="enviarPedido(formulario)" novalidate
+      aria-labelledby="titulo-checkout">
+      <p class="eyebrow">Último paso</p>
+      <h2 id="titulo-checkout">Tus <em>datos.</em></h2>
+      <p class="checkout-intro">
+        No cobramos en línea: armamos tu pedido en WhatsApp y te respondemos para confirmar disponibilidad, pago y entrega.
+      </p>
+
+      <div class="campo" [class.con-error]="mostrarError(nombre)">
+        <label for="co-nombre">Nombre</label>
+        <input id="co-nombre" name="nombre" type="text" autocomplete="name" maxlength="80"
+          required [pattern]="noVacio" [(ngModel)]="cliente.nombre" #nombre="ngModel"
+          [attr.aria-invalid]="mostrarError(nombre)"
+          [attr.aria-describedby]="mostrarError(nombre) ? 'co-nombre-error' : null" />
+        <p class="error" id="co-nombre-error" *ngIf="mostrarError(nombre)">Escribe tu nombre para saber a quién va el pedido.</p>
+      </div>
+
+      <fieldset class="campo">
+        <legend>Entrega</legend>
+        <div class="opciones">
+          <label class="opcion" *ngFor="let e of entregas" [class.activa]="cliente.entrega === e.codigo">
+            <input type="radio" name="entrega" [value]="e.codigo"
+              [ngModel]="cliente.entrega" (ngModelChange)="alCambiarEntrega($event)" />
+            <span class="opcion-foco" aria-hidden="true"></span>
+            <span class="opcion-marca" aria-hidden="true"></span>
+            {{ e.etiqueta }}
+          </label>
+        </div>
+      </fieldset>
+
+      <ng-container *ngIf="cliente.entrega === 'domicilio'">
+        <div class="campo" [class.con-error]="mostrarError(ciudad)">
+          <label for="co-ciudad">Ciudad</label>
+          <input id="co-ciudad" name="ciudad" type="text" autocomplete="address-level2" maxlength="60"
+            required [pattern]="noVacio" [(ngModel)]="cliente.ciudad" #ciudad="ngModel"
+            [attr.aria-invalid]="mostrarError(ciudad)"
+            [attr.aria-describedby]="mostrarError(ciudad) ? 'co-ciudad-error' : null" />
+          <p class="error" id="co-ciudad-error" *ngIf="mostrarError(ciudad)">Indica la ciudad de entrega.</p>
+        </div>
+
+        <div class="campo" [class.con-error]="mostrarError(direccion)">
+          <label for="co-direccion">Dirección</label>
+          <textarea id="co-direccion" name="direccion" rows="2" autocomplete="street-address" maxlength="240"
+            placeholder="Colonia, calle, número de casa y una referencia"
+            required [pattern]="noVacio" [(ngModel)]="cliente.direccion" #direccion="ngModel"
+            [attr.aria-invalid]="mostrarError(direccion)"
+            [attr.aria-describedby]="mostrarError(direccion) ? 'co-direccion-error' : null"></textarea>
+          <p class="error" id="co-direccion-error" *ngIf="mostrarError(direccion)">Indica la dirección de entrega.</p>
+        </div>
+      </ng-container>
+
+      <fieldset class="campo">
+        <legend>Forma de pago</legend>
+        <div class="opciones">
+          <label class="opcion" *ngFor="let f of formasPago" [class.activa]="cliente.formaPago === f.codigo">
+            <input type="radio" name="formaPago" [value]="f.codigo" required [(ngModel)]="cliente.formaPago" />
+            <span class="opcion-foco" aria-hidden="true"></span>
+            <span class="opcion-marca" aria-hidden="true"></span>
+            {{ f.etiqueta }}
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="campo">
+        <label for="co-notas">Notas <span class="opcional">(opcional)</span></label>
+        <textarea id="co-notas" name="notas" rows="2" maxlength="300"
+          placeholder="Ej. es un regalo, horario para recibir…" [(ngModel)]="cliente.notas"></textarea>
+      </div>
+    </form>
+  </div>
+
+  <aside class="resumen" aria-labelledby="titulo-resumen">
+    <h2 id="titulo-resumen">Resumen</h2>
+    <dl>
+      <div><dt>Subtotal</dt><dd>{{ subtotal | currency:'HNL ':'symbol':'1.0-2' }}</dd></div>
+      <div><dt>Envío</dt><dd [class.pendiente]="envio === 'por-confirmar'">{{ etiquetaEnvio(envio) }}</dd></div>
+      <div class="total">
+        <dt>Total</dt>
+        <dd>{{ subtotal | currency:'HNL ':'symbol':'1.0-2' }}<small *ngIf="envio === 'por-confirmar'"> + envío</small></dd>
+      </div>
+    </dl>
+
+    <p class="envio-nota" *ngIf="envio === 'por-confirmar'">
+      Te faltan <strong>{{ faltaParaEnvioGratis | currency:'HNL ':'symbol':'1.0-2' }}</strong> para el envío gratis
+      (compras desde {{ gratisDesde | currency:'HNL ':'symbol':'1.0-0' }}).
+    </p>
+    <p class="envio-nota" *ngIf="envio === 'gratis'">Tu pedido tiene envío gratis.</p>
+
+    <button type="submit" form="checkout" class="enviar" [disabled]="enviando" [attr.aria-busy]="enviando">
+      <ng-container *ngIf="!enviando; else enviandoTpl">
+        Enviar pedido por WhatsApp
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+      </ng-container>
+      <ng-template #enviandoTpl>Abriendo WhatsApp…</ng-template>
+    </button>
+    <p class="resumen-nota">
+      Se abrirá WhatsApp con tu pedido listo. Solo tienes que tocar <strong>Enviar</strong>.
+    </p>
+  </aside>
 </section>
-<!-- Recommended -->
+
+<ng-template #vacia>
+  <section class="bolsa-vacia">
+    <p class="bolsa-vacia-titulo">Tu bolsa está vacía.</p>
+    <p>Recorre la colección y añade tu próxima fragancia, o un decant para probarla primero.</p>
+    <a class="button-dark" routerLink="/productos">
+      Explorar la colección
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+    </a>
+  </section>
+</ng-template>
+
+<app-vistos-recientemente></app-vistos-recientemente>

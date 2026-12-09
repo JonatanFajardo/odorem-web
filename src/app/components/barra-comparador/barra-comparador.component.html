@@ -1,0 +1,37 @@
+<ng-container *ngIf="visible">
+  <!-- Espacio al final de la página del mismo alto que la barra, para que no tape el footer -->
+  <div class="espaciador" aria-hidden="true"></div>
+
+  <aside class="barra" aria-label="Comparador de fragancias">
+    <p class="aviso" role="status" aria-live="polite" [class.visible]="!!aviso">{{ aviso }}</p>
+
+    <div class="barra-titulo">
+      <strong>Comparar</strong>
+      <span>{{ items.length }} de {{ maximo }}</span>
+    </div>
+
+    <ul class="miniaturas">
+      <li *ngFor="let p of items; trackBy: porId">
+        <a class="miniatura" [routerLink]="['/productos-detalle', p.idProducto]" [title]="p.nombre">
+          <img [src]="p.linkDocumento" [alt]="p.nombre" loading="lazy" (error)="onImagenError($event)" />
+          <span class="miniatura-inicial" aria-hidden="true">{{ p.nombre.charAt(0) }}</span>
+        </a>
+        <button type="button" class="quitar" (click)="quitar(p)"
+          [attr.aria-label]="'Quitar ' + p.nombre + ' de la comparación'">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </li>
+      <li class="hueco" *ngFor="let _ of huecos" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+      </li>
+    </ul>
+
+    <div class="barra-acciones">
+      <a class="comparar" routerLink="/comparar">
+        Comparar ({{ items.length }})
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+      </a>
+      <button type="button" class="limpiar" (click)="limpiar()">Limpiar</button>
+    </div>
+  </aside>
+</ng-container>

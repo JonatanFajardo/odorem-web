@@ -1,0 +1,43 @@
+// Botones favorito / comparar. Colores y fuentes vienen de src/assets/css/custom-styles.scss.
+:host { display: inline-block; }
+
+button { border: 0; padding: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+
+.acciones { display: flex; align-items: center; gap: 10px; }
+
+// ---------- Normal (detalle): botones con borde fino ----------
+.accion {
+  min-width: 48px; min-height: 48px; padding: 0 16px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  border: 1px solid var(--line); color: var(--ink);
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+
+  &:hover { border-color: var(--ink); }
+  svg { flex: none; transition: transform .2s ease; }
+}
+.accion-favorito {
+  padding: 0;
+  &.activo { color: var(--wine); border-color: var(--wine); }
+  &:active svg { transform: scale(.85); }
+}
+.accion-comparar.activo { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+// ---------- Compacto (tarjetas): círculos sobre la imagen ----------
+.acciones.compacto {
+  flex-direction: column; gap: 6px;
+
+  .accion {
+    width: 40px; height: 40px; min-width: 0; min-height: 0; padding: 0;
+    border: 0; border-radius: 50%;
+    background: rgba(255, 255, 255, .72); color: var(--ink);
+    backdrop-filter: blur(4px);
+  }
+  .accion:hover { background: #fff; }
+  .accion-favorito.activo { color: var(--wine); background: #fff; }
+  .accion-comparar.activo { background: var(--ink); color: #fff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

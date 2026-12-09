@@ -1,0 +1,258 @@
+// /comparar con el diseño del catálogo (mockup/index.css).
+// Colores y fuentes (--ink, --wine, --serif...) vienen de src/assets/css/custom-styles.scss.
+
+:host { display: block; }
+
+h1, h2, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: inherit; }
+button { border: 0; padding: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+
+$gutter: clamp(24px, 5vw, 80px);
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.eyebrow {
+  margin: 0 0 24px;
+  font-size: 10px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+}
+em { color: var(--wine); font-weight: 400; }
+h1 {
+  font-family: var(--serif); font-weight: 400; line-height: .91; letter-spacing: -.025em;
+  font-size: clamp(48px, 5.5vw, 82px);
+}
+
+.text-link { position: relative; font-size: 12px; }
+.text-link::after {
+  content: ""; position: absolute; left: 0; right: 100%; bottom: -5px;
+  border-bottom: 1px solid; transition: right .25s ease;
+}
+.text-link:hover::after { right: 0; }
+
+.button {
+  display: inline-flex; align-items: center; gap: 20px;
+  padding: 16px 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .09em;
+  transition: background-color .25s ease;
+}
+.button-dark { background: var(--ink); color: #fff; }
+.button-dark:hover { background: var(--wine); color: #fff; }
+
+.art-fallback { display: none; }
+.sin-imagen { display: none; }
+.sin-imagen + .art-fallback {
+  display: block; max-width: 85%; text-align: center;
+  font-family: var(--serif); font-size: 20px; line-height: 1.1; color: #7a6a5e;
+}
+
+// ---------- Encabezado ----------
+.pagina-header {
+  display: grid; grid-template-columns: 1.3fr .7fr; align-items: end; gap: 40px;
+  padding: 90px $gutter 60px;
+  border-bottom: 1px solid var(--line);
+}
+.pagina-resumen {
+  justify-self: end; max-width: 400px; display: grid; gap: 24px;
+  > p { color: #68736d; font-size: 13px; line-height: 1.65; }
+}
+.pagina-acciones { display: flex; flex-wrap: wrap; gap: 14px 28px; }
+
+// ---------- Tabla ----------
+.comparacion { padding: 40px $gutter 110px; }
+.desliza {
+  display: none; align-items: center; gap: 8px; margin-bottom: 14px;
+  font-size: 10px; color: #78817c; text-transform: uppercase; letter-spacing: .12em;
+}
+.tabla-scroll {
+  // relative: los textos .sr-only (absolutos) de las celdas quedan dentro y no ensanchan la página
+  position: relative;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scrollbar-width: thin; scrollbar-color: rgba(24, 37, 31, .25) transparent;
+}
+.tabla {
+  width: 100%; min-width: 700px; table-layout: fixed; border-collapse: collapse;
+
+  // Primera columna: nombre del dato. Se queda fija al desplazar en móvil.
+  th[scope="row"], .esquina {
+    position: sticky; left: 0; z-index: 1;
+    width: 180px; background: var(--paper);
+  }
+  th[scope="row"] {
+    padding: 20px 20px 20px 0; vertical-align: top; text-align: left;
+    font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .14em;
+  }
+  td {
+    padding: 20px 18px; vertical-align: top;
+    font-size: 13px; line-height: 1.5;
+  }
+  tbody tr { border-top: 1px solid var(--line); }
+  tbody tr:last-child { border-bottom: 1px solid var(--line); }
+  thead th, thead td { padding: 0 18px 22px; vertical-align: bottom; }
+  thead .esquina { padding-left: 0; }
+  tbody td + td, thead th + th, thead th + td { border-left: 1px solid var(--line); }
+}
+
+.leyenda {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 10px; color: #66726b;
+  i { width: 12px; height: 12px; background: var(--wine); }
+}
+
+.producto {
+  position: relative; display: flex; flex-direction: column; gap: 4px;
+  text-align: left; font-weight: 400;
+}
+.producto-art {
+  height: 220px; margin-bottom: 14px;
+  display: flex; align-items: center; justify-content: center; padding: 18px;
+  background: var(--cream);
+  // Tamaño fijo + contain: así la foto nunca ensancha la columna de la tabla
+  img { display: block; width: 100%; height: 100%; min-width: 0; object-fit: contain; mix-blend-mode: multiply; }
+}
+.producto-marca { font-size: 8px; color: #778079; text-transform: uppercase; letter-spacing: .1em; }
+.producto-nombre {
+  font-family: var(--serif); font-size: 23px; line-height: 1.1;
+  &:hover { color: var(--wine); }
+}
+.quitar {
+  position: absolute; top: 10px; right: 10px; z-index: 1;
+  width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(255, 255, 255, .8); color: var(--ink);
+  transition: background-color .2s ease, color .2s ease;
+  &:hover { background: var(--wine); color: #fff; }
+}
+
+.hueco { background: transparent; }
+thead .hueco { vertical-align: top; }
+.hueco-enlace {
+  height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  border: 1px dashed rgba(24, 37, 31, .3); color: #66726b;
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; text-align: center;
+  transition: border-color .2s ease, color .2s ease;
+
+  > span {
+    width: 52px; height: 52px; border-radius: 50%;
+    display: grid; place-items: center; border: 1px solid var(--line);
+  }
+  &:hover { border-color: var(--wine); color: var(--wine); }
+}
+
+.precio { font-family: var(--serif); font-size: 24px; font-weight: 400; display: block; }
+.etiqueta {
+  display: inline-block; margin-top: 8px; padding: 5px 8px;
+  background: #ead3c8; color: var(--wine);
+  font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
+}
+.cargando { color: #a2aaa5; font-size: 12px; animation: latir 1.2s ease-in-out infinite alternate; }
+@keyframes latir { to { opacity: .4; } }
+.sin-dato { color: #a2aaa5; }
+
+.notas {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  li { padding: 6px 10px; border: 1px solid var(--line); font-size: 11px; line-height: 1.3; }
+  li.comun { background: var(--wine); border-color: var(--wine); color: #fff; }
+}
+
+.estrellas {
+  letter-spacing: .08em; color: #d5cfc6; font-size: 15px;
+  .llena { color: #b4773c; }
+}
+
+.fila-acciones td { padding-top: 22px; padding-bottom: 22px; }
+.add-button {
+  width: 100%; min-height: 48px; padding: 0 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  border: 1px solid var(--ink);
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em;
+  transition: background-color .25s, color .25s, border-color .25s;
+  span { font-size: 18px; font-weight: 400; line-height: .5; }
+  &:hover { background: var(--wine); border-color: var(--wine); color: #fff; }
+}
+
+// ---------- Vacío (0 o 1 producto) ----------
+.vacio {
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 100px); align-items: center;
+  padding: 90px $gutter 70px;
+  border-bottom: 1px solid var(--line);
+}
+.vacio-texto {
+  max-width: 460px; margin: 26px 0 34px;
+  font-family: var(--serif); font-size: 21px; line-height: 1.45; color: #526058;
+  strong { font-weight: 400; color: var(--ink); }
+}
+.pasos {
+  display: grid; gap: 0; max-width: 480px; margin-bottom: 40px;
+  li { display: flex; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+  li:last-child { border-bottom: 1px solid var(--line); }
+  > li > span { font-family: var(--serif); font-size: 20px; color: var(--wine); line-height: 1.1; }
+  strong { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 21px; font-weight: 400; }
+  p { margin-top: 4px; color: #68736d; font-size: 12px; line-height: 1.6; }
+}
+.icono-comparar {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: inline-grid; place-items: center;
+  background: var(--cream); color: var(--ink);
+}
+.vacio-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 30px; }
+
+.casillas {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+}
+.casilla {
+  position: relative; min-height: 300px;
+  &.libre {
+    display: grid; place-items: center;
+    border: 1px dashed rgba(24, 37, 31, .3); color: #9aa39d;
+  }
+  &.llena { background: var(--cream); }
+}
+.casilla-numero {
+  position: absolute; top: 14px; left: 16px;
+  font-family: var(--serif); font-size: 15px; color: #9aa39d;
+}
+.casilla-enlace {
+  height: 100%; display: flex; flex-direction: column; padding: 14px 14px 18px;
+  &:hover .casilla-nombre { color: var(--wine); }
+}
+.casilla-art {
+  height: 200px; display: flex; align-items: center; justify-content: center; padding: 10px;
+  img { display: block; width: 100%; height: 100%; min-width: 0; object-fit: contain; mix-blend-mode: multiply; }
+}
+.casilla-marca { font-size: 8px; color: #778079; text-transform: uppercase; letter-spacing: .1em; margin-top: 12px; }
+.casilla-nombre { font-family: var(--serif); font-size: 19px; line-height: 1.1; margin-top: 4px; transition: color .2s ease; }
+
+// ---------- Responsive ----------
+@media (max-width: 900px) {
+  .pagina-header { grid-template-columns: 1fr; padding: 60px 24px 40px; }
+  .pagina-resumen { justify-self: start; }
+  .comparacion { padding: 28px 0 90px 24px; } // la tabla llega al borde derecho para insinuar el desplazamiento
+  .desliza { display: flex; }
+  .tabla {
+    min-width: 0;
+    th[scope="row"], .esquina { width: 112px; }
+    th[scope="row"] { padding-right: 12px; }
+    td, thead th { padding-left: 14px; padding-right: 14px; }
+    tbody td { padding-top: 16px; padding-bottom: 16px; }
+  }
+  // Siempre hay 3 columnas (productos + casillas libres). Cada una ocupa ~60% del ancho
+  // de la pantalla, así asoma la siguiente y se entiende que hay más a la derecha.
+  .tabla { width: calc(112px + 3 * min(58vw, 260px)); }
+  .producto-art, .hueco-enlace { height: 180px; }
+  .vacio { grid-template-columns: 1fr; padding: 60px 24px 50px; }
+}
+
+@media (max-width: 600px) {
+  .casillas { gap: 8px; }
+  .casilla { min-height: 190px; }
+  .casilla-art { height: 120px; }
+  .casilla-nombre { font-size: 15px; }
+  .pasos strong { font-size: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

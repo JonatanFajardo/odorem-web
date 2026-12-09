@@ -1,44 +1,72 @@
-<div class="container-full">
-  <div class="row px-3">
-    <div class="col-3"></div>
-    <div class="col-9">
-      <div
-        class="card mb-3"
-        *ngFor="
-          let noticia of noticias
-            | paginate : { id: 'idPaginate', itemsPerPage: pageSize, currentPage: current, totalItems:total }
-        "
-      >
-        <img
-          class="card-img-top"
-          [src]="noticia.imagenUrl"
-          alt="Card image cap"
-        />
-        <div class="card-body">
-          <div>
-            <span><i class="fa-light fa-user"></i> {{ noticia.autor }} </span>
-            <span><i class="fa-light fa-link"></i> {{ noticia.fuente }} </span>
-          </div>
-          <h5 class="card-title">{{ noticia.titulo }}</h5>
-          <p class="card-text">{{ noticia.contenido }}</p>
-          <p class="card-text">
-            <small class="text-muted"
-              >publicado el {{ noticia.fechaPublicacion | date : "yyyy-MM-dd" }}
-            </small>
-          </p>
-        </div>
-      </div>
-      <nav aria-label="Page navigation example">
-        <ul class="pagination justify-content-end">
-      <pagination-controls
-        id="idPaginate"
-        previousLabel="Anterior"
-        nextLabel="Siguiente"
-        (pageChange)="current = $event"
-      >
-      </pagination-controls>
-        </ul>
-      </nav>
+<!-- Journal con el diseño de la home (mockup/index.html) -->
+<section class="journal-header">
+  <div>
+    <p class="eyebrow">Journal</p>
+    <h1>Historias que se llevan<br /><em>sobre la piel.</em></h1>
+  </div>
+  <p>Tendencias, ingredientes y guías para entender mejor las fragancias y elegir la tuya.</p>
+</section>
+
+<section class="journal">
+  <div class="temas" *ngIf="temas.length" role="group" aria-label="Filtrar por tema">
+    <button type="button" [class.activo]="!temaActivo" [attr.aria-pressed]="!temaActivo" (click)="filtrar(null)">Todo</button>
+    <button type="button" *ngFor="let tema of temas" [class.activo]="tema === temaActivo"
+      [attr.aria-pressed]="tema === temaActivo" (click)="filtrar(tema)">{{ tema }}</button>
+  </div>
+
+  <!-- Cargando -->
+  <div *ngIf="cargando" aria-busy="true" aria-label="Cargando historias">
+    <div class="skeleton skeleton-destacado"></div>
+    <div class="grid">
+      <div class="skeleton" *ngFor="let _ of [1, 2, 3]"></div>
     </div>
   </div>
-</div>
+
+  <!-- Error -->
+  <div class="vacio" *ngIf="!cargando && error" role="status">
+    <p>No pudimos cargar las historias en este momento.</p>
+    <button type="button" class="text-link" (click)="ObtenerNoticiasFragancias()">Intentar de nuevo</button>
+  </div>
+
+  <ng-container *ngIf="!cargando && !error">
+    <div class="vacio" *ngIf="!filtrados.length" role="status">
+      <p>Todavía no hay historias publicadas.</p>
+    </div>
+
+    <!-- Destacado -->
+    <article class="destacado" *ngIf="destacado as a">
+      <div class="imagen">
+        <img *ngIf="a.imagen" [src]="a.imagen" alt="" (error)="onImagenError($event)" />
+      </div>
+      <div class="texto">
+        <p class="meta"><span>Lo más reciente</span><time *ngIf="a.fecha" [attr.datetime]="a.fecha.toISOString()">{{ a.fechaTexto }}</time></p>
+        <h2>{{ a.titulo }}</h2>
+        <p class="resumen">{{ a.contenido }}</p>
+        <p class="firma">Por <strong>{{ a.autor }}</strong><ng-container *ngIf="a.fuente"> · {{ a.fuente }}</ng-container></p>
+        <ul class="etiquetas" *ngIf="a.etiquetas.length">
+          <li *ngFor="let e of a.etiquetas">{{ e }}</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Resto -->
+    <div class="grid" *ngIf="resto.length">
+      <article class="nota" *ngFor="let a of resto; trackBy: porId">
+        <div class="imagen">
+          <img *ngIf="a.imagen" [src]="a.imagen" alt="" loading="lazy" (error)="onImagenError($event)" />
+        </div>
+        <p class="meta"><time *ngIf="a.fecha" [attr.datetime]="a.fecha.toISOString()">{{ a.fechaTexto }}</time><span *ngIf="a.fuente">{{ a.fuente }}</span></p>
+        <h3>{{ a.titulo }}</h3>
+        <p class="resumen">{{ a.contenido }}</p>
+        <p class="firma">Por <strong>{{ a.autor }}</strong></p>
+      </article>
+    </div>
+
+    <div class="mas" *ngIf="filtrados.length > visibles">
+      <button type="button" (click)="mostrarMas()">
+        Mostrar más historias
+        <span>{{ visibles }} de {{ filtrados.length }}</span>
+      </button>
+    </div>
+  </ng-container>
+</section>

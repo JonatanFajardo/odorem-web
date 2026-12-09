@@ -1,0 +1,21 @@
+<ng-container *ngIf="niveles.length">
+  <!-- Cada nivel es una fila: la franja de la pirámide (decorativa) y, al lado, su nombre y sus notas -->
+  <ol class="piramide" aria-label="Pirámide olfativa">
+    <li *ngFor="let nivel of niveles; let i = index; trackBy: trackNivel" class="nivel" [ngClass]="'nivel-' + nivel.clave">
+      <div class="franja" [style.clip-path]="formas[i]" aria-hidden="true">
+        <span class="franja-numero">{{ numero(i) }}</span>
+        <span class="franja-nombre" *ngIf="nivel.clave !== 'principales'">{{ nivel.nombre }}</span>
+      </div>
+      <div class="nivel-info">
+        <h3>{{ nivel.nombre }}</h3>
+        <p class="nivel-descripcion">{{ nivel.descripcion }}</p>
+        <ul class="notas">
+          <li *ngFor="let nota of nivel.notas">{{ nota }}</li>
+        </ul>
+      </div>
+    </li>
+  </ol>
+  <p class="aviso" *ngIf="inferida">
+    Agrupamos las notas por niveles siguiendo el orden en que las informa la casa perfumera.
+  </p>
+</ng-container>

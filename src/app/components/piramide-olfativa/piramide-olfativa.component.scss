@@ -1,0 +1,67 @@
+// Pirámide olfativa: franjas apiladas recortadas con clip-path (ver `forma()` en el .ts).
+// Colores de los niveles tomados de la pirámide de la home; el ámbar está oscurecido
+// para que el número blanco cumpla contraste AA.
+:host {
+  display: block;
+  --ancho-franja: clamp(104px, 22vw, 260px);
+}
+
+h3, p, ol, ul { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+
+.nivel-salida { --color-nivel: #a06a32; }
+.nivel-corazon { --color-nivel: var(--wine); }
+.nivel-fondo { --color-nivel: var(--forest); }
+.nivel-principales { --color-nivel: var(--wine); }
+
+.piramide { display: grid; gap: 5px; }
+
+.nivel {
+  display: grid; grid-template-columns: var(--ancho-franja) 1fr; column-gap: clamp(20px, 4vw, 56px);
+}
+
+.franja {
+  min-height: 112px; align-self: stretch;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  padding-top: 10px; // el centro óptico de un trapecio queda un poco abajo
+  background: var(--color-nivel); color: #fff; text-align: center;
+}
+.franja-numero { font-family: var(--serif); font-size: clamp(18px, 2vw, 26px); line-height: 1; }
+.franja-nombre { font-size: 9px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+
+.nivel-info {
+  align-self: center; padding: 18px 0;
+  h3 {
+    font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.4vw, 32px);
+    line-height: 1; letter-spacing: -.01em;
+  }
+}
+.nivel-descripcion {
+  margin-top: 6px; color: #4f5a54;
+  font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+}
+
+.notas {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
+  li {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 34px; padding: 6px 14px;
+    background: var(--paper); border: 1px solid var(--line);
+    font-size: 13px; line-height: 1.2;
+  }
+  li::before {
+    content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--color-nivel);
+  }
+}
+
+.aviso {
+  margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line);
+  color: #4f5a54; font-size: 11px; line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .franja { min-height: 96px; }
+  .franja-nombre { display: none; }
+  .notas li { font-size: 12px; padding: 5px 12px; }
+}

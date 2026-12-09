@@ -1,0 +1,87 @@
+<!-- Confirmación del pedido enviado por WhatsApp (diseño de mockup/index.html) -->
+<section class="enviado" *ngIf="resumen as r; else sinPedido">
+  <div class="enviado-intro">
+    <p class="eyebrow">Pedido enviado</p>
+    <h1>Gracias{{ primerNombre ? ',' : '' }} <em>{{ primerNombre || 'por tu pedido' }}.</em></h1>
+    <p class="enviado-texto">
+      Abrimos WhatsApp con tu pedido. Si todavía no lo enviaste, toca <strong>Enviar</strong> en el chat:
+      te responderemos para confirmar disponibilidad, pago y entrega.
+    </p>
+    <p class="codigo" *ngIf="r.codigo">Pedido <strong>#{{ r.codigo }}</strong></p>
+
+    <div class="acciones">
+      <a class="button-dark" [href]="r.urlWhatsApp" target="_blank" rel="noopener">
+        ¿No se abrió WhatsApp? Abrir de nuevo
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+        <span class="visually-hidden">(se abre en una pestaña nueva)</span>
+      </a>
+      <button type="button" class="button-linea" (click)="copiar()">
+        <ng-container *ngIf="!copiado; else copiadoTpl">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" /><path d="M16 8V4H4v12h4" /></svg>
+          Copiar pedido
+        </ng-container>
+        <ng-template #copiadoTpl>Copiado <span aria-hidden="true">✓</span></ng-template>
+      </button>
+    </div>
+    <p class="visually-hidden" role="status" aria-live="polite">{{ copiado ? 'Pedido copiado al portapapeles' : '' }}</p>
+    <p class="error-copia" role="alert" *ngIf="errorCopia">
+      No pudimos copiar automáticamente. Selecciona el texto del pedido de abajo y cópialo.
+    </p>
+
+    <a class="text-link coleccion" routerLink="/productos">
+      Seguir explorando la colección
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+    </a>
+  </div>
+
+  <aside class="enviado-resumen" aria-labelledby="titulo-pedido">
+    <h2 id="titulo-pedido">Tu pedido</h2>
+    <ul class="lineas">
+      <li *ngFor="let item of r.pedido.items">
+        <div>
+          <p class="linea-nombre">{{ item.cantidad }} × {{ item.nombre }}</p>
+          <p class="linea-variante">{{ etiquetaVariante(item.variante) }}</p>
+        </div>
+        <strong>{{ item.precioUnitario * item.cantidad | currency:'HNL ':'symbol':'1.0-2' }}</strong>
+      </li>
+    </ul>
+
+    <dl class="totales">
+      <ng-container *ngIf="r.pedido.envio !== 'no-aplica'">
+        <div><dt>Subtotal</dt><dd>{{ r.pedido.subtotal | currency:'HNL ':'symbol':'1.0-2' }}</dd></div>
+        <div><dt>Envío</dt><dd>{{ etiquetaEnvio(r.pedido.envio) }}</dd></div>
+      </ng-container>
+      <div class="total">
+        <dt>Total</dt>
+        <dd>{{ r.pedido.total | currency:'HNL ':'symbol':'1.0-2' }}<small *ngIf="r.pedido.envio === 'por-confirmar'"> + envío</small></dd>
+      </div>
+    </dl>
+
+    <dl class="datos">
+      <div><dt>Nombre</dt><dd>{{ r.pedido.cliente.nombre }}</dd></div>
+      <div>
+        <dt>Entrega</dt>
+        <dd>
+          {{ etiquetaEntrega(r.pedido.cliente.entrega) }}
+          <ng-container *ngIf="r.pedido.cliente.entrega === 'domicilio'">
+            <br />{{ r.pedido.cliente.ciudad }}<ng-container *ngIf="r.pedido.cliente.direccion">, {{ r.pedido.cliente.direccion }}</ng-container>
+          </ng-container>
+        </dd>
+      </div>
+      <div><dt>Pago</dt><dd>{{ etiquetaFormaPago(r.pedido.cliente.formaPago) }}</dd></div>
+      <div *ngIf="r.pedido.cliente.notas"><dt>Notas</dt><dd>{{ r.pedido.cliente.notas }}</dd></div>
+    </dl>
+  </aside>
+</section>
+
+<ng-template #sinPedido>
+  <section class="sin-pedido">
+    <p class="eyebrow">Pedido</p>
+    <p class="sin-pedido-titulo">No encontramos un pedido reciente.</p>
+    <p>Si ya lo enviaste por WhatsApp, te responderemos ahí. Si no, arma tu bolsa en la colección.</p>
+    <a class="button-dark" routerLink="/productos">
+      Ir a la colección
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+    </a>
+  </section>
+</ng-template>

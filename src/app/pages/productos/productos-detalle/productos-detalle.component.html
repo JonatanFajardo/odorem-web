@@ -1,187 +1,179 @@
-<!-- content -->
-<section class="py-5">
-    <div class="container">
-        <div class="row gx-5">
-            <aside class="col-lg-6">
-                <div class="border rounded-4 mb-3 d-flex justify-content-center">
-                    <a data-fslightbox="mygalley" class="rounded-4" target="_blank" data-type="image" [href]="'/' + productos.linkDocumento">
-                        <img 
-                            style="max-width: 100%; max-height: 100vh; margin: auto;" 
-                            class="rounded-4 fit" 
-                            [src]="'/' + productos.linkDocumento" 
-                            [alt]="productos.nombre"
-                            (error)="onImageError($event)"
-                        />
-                        <!-- <lib-ngx-image-zoom
-                            [thumbImage]="productos.linkDocumento"
-                            [fullImage]="productos.linkDocumento"
-                        ></lib-ngx-image-zoom> -->
-                    </a>
-                </div>
+<!-- Detalle de producto con el diseño de la home (mockup/index.html) -->
 
-                <!-- thumbs-wrap.// -->
-                <!-- gallery-wrap .end// -->
-            </aside>
-            <main class="col-lg-6">
-                <div class="ps-lg-3">
-                    <h4 class="title text-dark">
-                        {{productos.nombre}}
-                    </h4>
-                    <div class="d-flex flex-row my-3">
-                        <div class="text-warning mb-1 me-2">
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fa fa-star"></i>
-                            <i class="fas fa-star-half-alt"></i>
-                            <span class="ms-1">
-                  4.5
-                </span>
-                        </div>
-                        <span class="text-muted"><i class="fas fa-shopping-basket fa-sm mx-1"></i>154 orders</span>
-                        <span class="text-success ms-2">In stock</span>
-                    </div>
-
-                    <div class="mb-3">
-                        <span class="h5">L. {{productos.precio}}</span>
-                        <span class="text-muted">/por unidad</span>
-                    </div>
-
-                    <div class="row">
-                        <dt class="col-3">Marca:</dt>
-                        <dd class="col-9">{{productos.marca}}</dd>
-
-                        <dt class="col-3">Genero:</dt>
-                        <dd class="col-9">{{productos.nombreGenero}}</dd>
-
-                        <dt class="col-3">Categoria:</dt>
-                        <dd class="col-9">{{productos.categoria}}</dd>
-
-                        <dt class="col-3">Tipo de fragancia:</dt>
-                        <dd class="col-9">{{productos.tipoFragancia}}</dd>
-
-                    </div>
-
-                    <hr />
-
-                    <div class="row mb-4">
-                        <div class="col-md-4 col-6">
-                            <label class="mb-2">Size</label>
-                            <select class="form-select border border-secondary" style="height: 35px;">
-                  <option>Small</option>
-                  <option>Medium</option>
-                  <option>Large</option>
-                </select>
-                        </div>
-                        <!-- col.// -->
-                        <div class="col-md-4 col-6 mb-3">
-                            <label class="mb-2 d-block">Quantity</label>
-                            <div class="input-group mb-3" style="width: 170px;">
-                                <button class="btn btn-white border border-secondary px-3" type="button" id="button-addon1" data-mdb-ripple-color="dark">
-                    <i class="fas fa-minus"></i>
-                  </button>
-                                <input type="text" class="form-control text-center border border-secondary" placeholder="14" aria-label="Example text with button addon" aria-describedby="button-addon1" />
-                                <button class="btn btn-white border border-secondary px-3" type="button" id="button-addon2" data-mdb-ripple-color="dark">
-                    <i class="fas fa-plus"></i>
-                  </button>
-                            </div>
-                        </div>
-                    </div>
-                    <a href="#" class="btn btn-warning shadow-0"> Buy now </a>
-                    <a href="#" class="btn btn-primary shadow-0"> <i class="me-1 fa fa-shopping-basket"></i> Add to cart </a>
-                    <a href="#" class="btn btn-light border border-secondary py-2 icon-hover px-3"> <i class="me-1 fa fa-heart fa-lg"></i> Save </a>
-                </div>
-            </main>
-        </div>
+<!-- Cargando -->
+<div class="detalle-cargando" *ngIf="estado === 'cargando'" aria-busy="true">
+  <span class="sr-only" role="status">Cargando perfume…</span>
+  <div class="skel skel-migas" aria-hidden="true"></div>
+  <div class="ficha-layout" aria-hidden="true">
+    <div class="skel skel-imagen"></div>
+    <div class="skel-ficha">
+      <div class="skel skel-linea corta"></div>
+      <div class="skel skel-titulo"></div>
+      <div class="skel skel-titulo media"></div>
+      <div class="skel skel-linea corta"></div>
+      <div class="skel skel-precio"></div>
+      <div class="skel skel-bloque"></div>
+      <div class="skel skel-linea"></div>
+      <div class="skel skel-linea"></div>
+      <div class="skel skel-linea"></div>
     </div>
+  </div>
+</div>
+
+<!-- Error de carga -->
+<section class="estado" *ngIf="estado === 'error'" role="alert">
+  <p class="eyebrow">Algo salió mal</p>
+  <h1>No pudimos cargar<br /><em>este perfume.</em></h1>
+  <p class="estado-texto">Revisa tu conexión e inténtalo de nuevo en un momento.</p>
+  <div class="estado-acciones">
+    <button type="button" class="button button-dark" (click)="reintentar()">
+      Intentar de nuevo
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6" /><path d="M20 4v5h-5" /></svg>
+    </button>
+    <a class="text-link" routerLink="/productos">Volver a la colección</a>
+  </div>
 </section>
-<!-- content -->
 
-<section class="bg-light border-top py-4">
-    <div class="container">
-        <div class="row gx-4">
-            <div class="col-lg-8 mb-4">
-                <div class="border rounded-2 px-3 py-2 bg-white">
-                    <!-- Pills navs -->
-                    <ul class="nav nav-pills nav-justified mb-3" id="ex1" role="tablist">
-                        <li class="nav-item d-flex" role="presentation">
-                            <a class="nav-link d-flex align-items-center justify-content-center w-100 active" id="ex1-tab-1" data-mdb-toggle="pill" href="#ex1-pills-1" role="tab" aria-controls="ex1-pills-1" aria-selected="true">Descripción</a>
-                        </li>
+<!-- Producto no encontrado -->
+<section class="estado" *ngIf="estado === 'no-encontrado'">
+  <p class="eyebrow">Sin rastro</p>
+  <h1>Este perfume<br /><em>no está aquí.</em></h1>
+  <p class="estado-texto">Puede que ya no forme parte de la colección o que el enlace esté incompleto.</p>
+  <div class="estado-acciones">
+    <a class="button button-dark" routerLink="/productos">
+      Ver la colección
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+    </a>
+  </div>
+</section>
 
-                    </ul>
-                    <!-- Pills navs -->
+<!-- Producto -->
+<article class="detalle" *ngIf="estado === 'listo' && producto as p">
+  <nav class="migas" aria-label="Ruta de navegación">
+    <ol>
+      <li><a routerLink="/productos">Colección</a></li>
+      <li *ngIf="p.marca"><a routerLink="/productos" [queryParams]="{ q: p.marca }">{{ p.marca }}</a></li>
+      <li aria-current="page">{{ p.nombre }}</li>
+    </ol>
+  </nav>
 
-                    <!-- Pills content -->
-                    <div class="tab-content" id="ex1-content">
-                        <div class="tab-pane fade show active" id="ex1-pills-1" role="tabpanel" aria-labelledby="ex1-tab-1">
-                            <p>
-                                {{productos.description}}
-                            </p>
-
-                            <!-- <table class="table border mt-3 mb-2">
-                                <tr>
-                                    <th class="py-2">Display:</th>
-                                    <td class="py-2">13.3-inch LED-backlit display with IPS</td>
-                                </tr>
-                                <tr>
-                                    <th class="py-2">Processor capacity:</th>
-                                    <td class="py-2">2.3GHz dual-core Intel Core i5</td>
-                                </tr>
-                                <tr>
-                                    <th class="py-2">Camera quality:</th>
-                                    <td class="py-2">720p FaceTime HD camera</td>
-                                </tr>
-                                <tr>
-                                    <th class="py-2">Memory</th>
-                                    <td class="py-2">8 GB RAM or 16 GB RAM</td>
-                                </tr>
-                                <tr>
-                                    <th class="py-2">Graphics</th>
-                                    <td class="py-2">Intel Iris Plus Graphics 640</td>
-                                </tr>
-                            </table> -->
-                        </div>
-                        <div class="tab-pane fade mb-2" id="ex1-pills-2" role="tabpanel" aria-labelledby="ex1-tab-2">
-                            Tab content or sample information now <br /> Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
-                            laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia
-                            deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
-                            nisi ut aliquip ex ea commodo
-                        </div>
-                        <div class="tab-pane fade mb-2" id="ex1-pills-3" role="tabpanel" aria-labelledby="ex1-tab-3">
-                            Another tab content or sample information now <br /> Dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
-                            laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia
-                            deserunt mollit anim id est laborum.
-                        </div>
-                        <div class="tab-pane fade mb-2" id="ex1-pills-4" role="tabpanel" aria-labelledby="ex1-tab-4">
-                            Some other tab content or sample information now <br /> Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-                            ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui
-                            officia deserunt mollit anim id est laborum.
-                        </div>
-                    </div>
-                    <!-- Pills content -->
-                </div>
-            </div>
-            <div class="col-lg-4">
-                <div class="px-0 border rounded-2 shadow-0">
-                    <div class="card">
-                        <div class="card-body">
-                            <h5 class="card-title">Fragancias similares</h5>
-                            <div class="d-flex mb-3" *ngFor="let productoSimilar of ProductosSimilares" (click)="redirectToProductosDetalle(productoSimilar.idProducto)">
-                                <div href="#" class="me-3">
-                                    <img [src]="'/' + productoSimilar.linkDocumento" style="min-width: 96px; height: 96px;" class="img-md img-thumbnail" />
-                                </div>
-                                <div class="info">
-                                    <div href="#" class="nav-link mb-1">
-                                        {{productoSimilar.nombre}} <br /> <strong style="font-style: italic; font-weight: lighter;">{{productoSimilar.categoria}}</strong>
-                                        <!-- <b>{{productoSimilar.nombre}}</b> <br /> {{productoSimilar.categoria}} -->
-                                    </div>
-                                    <strong class="text-dark">L. {{productoSimilar.precio}}</strong>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <section class="ficha-layout" aria-label="Información del perfume">
+    <div class="galeria">
+      <div class="galeria-imagen">
+        <img [src]="p.linkDocumento" [alt]="'Frasco de ' + p.nombre" (error)="onImagenError($event)" />
+        <span class="art-fallback" aria-hidden="true">{{ p.nombre }}</span>
+      </div>
     </div>
-</section>
+
+    <div class="ficha">
+      <div class="ficha-cabecera">
+        <div class="ficha-titulo">
+          <p class="eyebrow" *ngIf="p.marca">{{ p.marca }}</p>
+          <h1>{{ p.nombre }}</h1>
+          <p class="ficha-sub" *ngIf="p.tipoFragancia || mililitros">
+            <em *ngIf="p.tipoFragancia">{{ p.tipoFragancia }}</em>
+            <span *ngIf="p.tipoFragancia && mililitros" aria-hidden="true"> · </span>
+            <span *ngIf="mililitros">{{ mililitros }} ml</span>
+          </p>
+        </div>
+        <!-- Favorito y comparar -->
+        <div class="ficha-acciones">
+          <app-acciones-producto [producto]="p"></app-acciones-producto>
+        </div>
+      </div>
+
+      <div class="ficha-valoracion" *ngIf="p.rating != null">
+        <app-calificacion [valor]="p.rating"></app-calificacion>
+        <span aria-hidden="true">{{ p.rating }} de 5</span>
+      </div>
+
+      <p class="ficha-precio">
+        <ng-container *ngIf="p.precio != null; else sinPrecio">
+          <span class="sr-only">Precio: </span>{{ p.precio | currency:'HNL ':'symbol':'1.0-2' }}
+        </ng-container>
+        <ng-template #sinPrecio><span class="sin-precio">Precio a consultar</span></ng-template>
+      </p>
+
+      <!-- Selector de tamaño y botón de añadir a la bolsa -->
+      <div class="zona-compra">
+        <app-comprar-producto [producto]="p"></app-comprar-producto>
+      </div>
+
+      <ul class="garantias" aria-label="Garantías de compra">
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 10 4-1.7 7-5.6 7-10V6l-7-3Z" /><path d="m9 12 2 2 4-4" /></svg>
+          Original garantizado
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" /><circle cx="7" cy="17.5" r="1.5" /><circle cx="17" cy="17.5" r="1.5" /></svg>
+          Envío nacional 24–48 h
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+          Pago seguro
+        </li>
+      </ul>
+
+      <dl class="datos">
+        <div *ngIf="p.categoria">
+          <dt>Familia olfativa</dt>
+          <dd><a routerLink="/productos" [queryParams]="{ familia: p.categoria }">{{ p.categoria }}</a></dd>
+        </div>
+        <div *ngIf="p.tipoFragancia">
+          <dt>Concentración</dt>
+          <dd>{{ p.tipoFragancia }}</dd>
+        </div>
+        <div *ngIf="genero">
+          <dt>Género</dt>
+          <dd>{{ genero }}</dd>
+        </div>
+        <div *ngIf="anio">
+          <dt>Año de lanzamiento</dt>
+          <dd>{{ anio }}</dd>
+        </div>
+        <div *ngIf="mililitros">
+          <dt>Tamaño</dt>
+          <dd>{{ mililitros }} ml</dd>
+        </div>
+      </dl>
+
+      <section class="descripcion" *ngIf="parrafos.length" aria-labelledby="titulo-descripcion">
+        <h2 id="titulo-descripcion">Sobre la fragancia</h2>
+        <p *ngFor="let parrafo of parrafos">{{ parrafo }}</p>
+      </section>
+    </div>
+  </section>
+
+  <section class="seccion-notas" *ngIf="p.notasPrincipales" aria-labelledby="titulo-notas">
+    <div class="notas-intro">
+      <p class="eyebrow">Pirámide olfativa</p>
+      <h2 id="titulo-notas">Cómo se revela<br /><em>en tu piel.</em></h2>
+      <p>Un perfume cambia con las horas: las notas ligeras se evaporan primero y las más densas acompañan hasta el final del día.</p>
+    </div>
+    <app-piramide-olfativa [notas]="p.notasPrincipales"></app-piramide-olfativa>
+  </section>
+
+  <section class="seccion-similares" *ngIf="cargandoSimilares || similares.length" aria-labelledby="titulo-similares">
+    <div class="seccion-cabecera">
+      <div>
+        <p class="eyebrow">Para seguir explorando</p>
+        <h2 id="titulo-similares">También te puede<br /><em>gustar.</em></h2>
+      </div>
+      <a class="text-link" routerLink="/productos">Ver toda la colección</a>
+    </div>
+
+    <div class="similares-grid" *ngIf="cargandoSimilares; else listaSimilares" aria-busy="true">
+      <div class="skeleton" *ngFor="let _ of [1, 2, 3, 4]" aria-hidden="true"></div>
+    </div>
+    <ng-template #listaSimilares>
+      <div class="similares-grid">
+        <app-product-card-v2 *ngFor="let similar of similares; trackBy: trackProducto" [producto]="similar"></app-product-card-v2>
+      </div>
+    </ng-template>
+  </section>
+</article>
+
+<!-- Se muestra en todos los estados (también en "no encontrado") -->
+<div class="vistos-recientemente">
+  <app-vistos-recientemente [excluirId]="producto?.idProducto ?? null"></app-vistos-recientemente>
+</div>

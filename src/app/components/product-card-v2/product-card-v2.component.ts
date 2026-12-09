@@ -1,5 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, Input } from '@angular/core';
 import { Productos } from 'src/app/models/Productos';
 import { CartService } from 'src/app/services/cart.service';
 
@@ -8,26 +7,26 @@ import { CartService } from 'src/app/services/cart.service';
   templateUrl: './product-card-v2.component.html',
   styleUrls: ['./product-card-v2.component.scss'],
 })
-export class ProductCardV2Component implements OnInit {
-  constructor(private router: Router, private cartService: CartService) {}
+export class ProductCardV2Component {
+  constructor(private cartService: CartService) {}
 
-  ngOnInit(): void {}
-  @Input() imageUrl: string = '';
-  @Input() title: string = '';
-  @Input() precio: number = 0;
   @Input() producto: Productos = new Productos();
 
-  loading = true;
-
-  public onImageLoad() {
-    this.loading = false;
-  }
+  /** Muestra "Añadido ✓" un momento después de añadir a la bolsa. */
+  agregado = false;
+  private timer?: ReturnType<typeof setTimeout>;
 
   addToCart(producto: Productos) {
-    this.cartService.addToCart(producto);
+    // Copia con cantidad 1: así el carrito suma de a una unidad y no se modifica el producto original
+    this.cartService.addToCart({ ...producto, cantidad: 1 });
+    this.agregado = true;
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => (this.agregado = false), 1800);
   }
-  
-  redirectToProductosDetalle(id: number) {
-    this.router.navigateByUrl('/productos-detalle/' + id);
+
+  onImagenError(event: Event) {
+    const img = event.target as HTMLImageElement;
+    img.onerror = null;
+    img.classList.add('sin-imagen');
   }
 }

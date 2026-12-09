@@ -1,0 +1,66 @@
+<div class="comprar" *ngIf="producto">
+  <!-- Con decants: un chip por tamaño, cada uno con su precio -->
+  <fieldset class="tamanos" *ngIf="opciones.length > 1; else soloPrecio" [attr.aria-describedby]="uid + '-decant'">
+    <legend>Elige el tamaño</legend>
+    <div class="chips">
+      <label class="chip" *ngFor="let op of opciones" [class.activo]="op.codigo === seleccion">
+        <input type="radio" [name]="uid + '-tamano'" [value]="op.codigo"
+          [checked]="op.codigo === seleccion" (change)="elegir(op.codigo)" />
+        <span class="chip-foco" aria-hidden="true"></span>
+        <span class="chip-etiqueta">
+          {{ op.etiqueta }}<small *ngIf="!op.esDecant && op.ml"> · {{ op.ml }} ml</small>
+        </span>
+        <span class="chip-precio">{{ op.precio | currency:'HNL ':'symbol':'1.0-2' }}</span>
+      </label>
+    </div>
+    <p class="decant-ayuda" [id]="uid + '-decant'">
+      Un <strong>decant</strong> es el mismo perfume original, trasvasado a un atomizador de viaje:
+      pruébalo varios días en tu piel antes de llevarte el frasco.
+    </p>
+  </fieldset>
+
+  <!-- Sin decants: solo el precio del frasco -->
+  <ng-template #soloPrecio>
+    <p class="precio">
+      <ng-container *ngIf="tienePrecio; else sinPrecio">{{ precioSeleccionado | currency:'HNL ':'symbol':'1.0-2' }}</ng-container>
+      <ng-template #sinPrecio>Precio a consultar</ng-template>
+      <small *ngIf="opcionSeleccionada?.ml">Frasco de {{ opcionSeleccionada?.ml }} ml</small>
+    </p>
+  </ng-template>
+
+  <div class="compra" *ngIf="tienePrecio">
+    <div class="cantidad" role="group" [attr.aria-labelledby]="uid + '-cantidad'">
+      <span class="visually-hidden" [id]="uid + '-cantidad'">Cantidad</span>
+      <button type="button" (click)="restar()" [disabled]="cantidad <= 1" aria-label="Quitar una unidad">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14" /></svg>
+      </button>
+      <output aria-live="polite" [attr.aria-label]="cantidad + (cantidad === 1 ? ' unidad' : ' unidades')">{{ cantidad }}</output>
+      <button type="button" (click)="sumar()" [disabled]="cantidad >= cantidadMaxima" aria-label="Agregar una unidad">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg>
+      </button>
+    </div>
+
+    <button type="button" class="add-button" (click)="agregar()">
+      <ng-container *ngIf="!mostrarAgregado; else listo">
+        Añadir a la bolsa
+        <span class="add-total" *ngIf="cantidad > 1">{{ precioSeleccionado * cantidad | currency:'HNL ':'symbol':'1.0-2' }}</span>
+        <span class="add-icono" aria-hidden="true" *ngIf="cantidad === 1">+</span>
+      </ng-container>
+      <ng-template #listo>Añadido <span class="add-icono" aria-hidden="true">✓</span></ng-template>
+    </button>
+  </div>
+
+  <p class="visually-hidden" role="status">{{ mostrarAgregado ? 'Añadido a la bolsa' : '' }}</p>
+
+  <div class="secundarios">
+    <a class="text-link whatsapp" [href]="urlConsulta" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.1A8 8 0 1 1 20 11.5Z" /><path d="M9 10.5h6M9 13.5h4" /></svg>
+      Consultar por WhatsApp
+      <span class="visually-hidden">(se abre en una pestaña nueva)</span>
+    </a>
+    <a class="text-link" routerLink="/cart" *ngIf="yaAgregado">
+      Ver bolsa
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+    </a>
+  </div>
+</div>

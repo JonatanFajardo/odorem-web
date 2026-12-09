@@ -1,0 +1,41 @@
+<section class="pagina-header">
+  <div>
+    <p class="eyebrow">Tu selección</p>
+    <h1>Tus<br /><em>favoritos.</em></h1>
+  </div>
+  <div class="pagina-resumen">
+    <p>Las fragancias que guardaste con el corazón. Se quedan en este navegador para que vuelvas a ellas cuando quieras.</p>
+    <dl *ngIf="productos.length">
+      <div><dt>{{ productos.length }}</dt><dd>{{ productos.length === 1 ? 'Guardada' : 'Guardadas' }}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="favoritos">
+  <div class="grid" *ngIf="productos.length; else vacio">
+    <app-product-card-v2 *ngFor="let producto of productos; trackBy: porId" [producto]="producto"></app-product-card-v2>
+  </div>
+
+  <ng-template #vacio>
+    <div class="vacio">
+      <span class="vacio-icono" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" /></svg>
+      </span>
+      <h2>Aún no guardas <em>ninguna fragancia.</em></h2>
+      <p>Toca el corazón de cualquier perfume de la colección para guardarlo aquí y compararlo más tarde.</p>
+      <div class="vacio-acciones">
+        <a class="button button-dark" routerLink="/productos">Explorar la colección
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+        </a>
+        <a class="text-link" routerLink="/test-olfativo">¿No sabes por dónde empezar? Haz el test olfativo</a>
+      </div>
+    </div>
+  </ng-template>
+
+  <p class="nota" *ngIf="productos.length">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4" /><path d="M4 7h16" /><path d="m16 21 4-4-4-4" /><path d="M20 17H4" /></svg>
+    ¿Dudas entre dos? Toca el ícono de comparar en hasta tres fragancias y míralas lado a lado.
+  </p>
+</section>
+
+<app-vistos-recientemente></app-vistos-recientemente>

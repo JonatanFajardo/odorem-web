@@ -1,0 +1,7 @@
+<span class="calificacion" *ngIf="estrellas !== null" role="img"
+  [attr.aria-label]="'Calificación ' + estrellas + ' de 5'">
+  <svg *ngFor="let n of posiciones" [class.llena]="n <= estrellas" viewBox="0 0 24 24"
+    fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="m12 3.2 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.7l-5.4 3 1.2-6-4.5-4.2 6.1-.7L12 3.2Z" />
+  </svg>
+</span>

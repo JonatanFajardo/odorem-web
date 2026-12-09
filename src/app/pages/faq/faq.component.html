@@ -1,40 +1,46 @@
+<!-- Preguntas frecuentes con el diseño de la home (sección FAQ del mockup) -->
+<section class="faq-page">
+  <div class="intro">
+    <p class="eyebrow">Antes de elegir</p>
+    <h1>Preguntas<br /><em>frecuentes.</em></h1>
+    <p class="bajada">Originalidad, envíos, devoluciones y cómo encontrar la fragancia que va contigo.</p>
 
-<!-- <app-nav>
-  
-</app-nav> -->
-<!-- <div ngbAccordion >
-	<div ngbAccordionItem *ngFor="let faq of Listadofaq" >
-		<h2 ngbAccordionHeader>
-			<button ngbAccordionButton>{{ faq.pregunta }}</button>
-		</h2>
-		<div ngbAccordionCollapse>
-			<div ngbAccordionBody>
-				<ng-template>
-					{{faq.respuesta}}
-				</ng-template>
-			</div>
-		</div>
-	</div>
-</div>
- -->
-<section id="faq" class="bg-light">
+    <label class="buscar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6" /><path d="m16 16 4 4" /></svg>
+      <input type="search" placeholder="Buscar una pregunta" aria-label="Buscar una pregunta" [(ngModel)]="termino" />
+      <button type="button" *ngIf="termino" (click)="termino = ''" aria-label="Borrar búsqueda">×</button>
+    </label>
+    <p class="conteo" *ngIf="!cargando && !error" aria-live="polite">
+      {{ filtradas.length }} {{ filtradas.length === 1 ? 'pregunta' : 'preguntas' }}
+    </p>
 
-	<div class="container">
-		
-		<div class="accordion" id="accordionExample">
-			<div class="accordion-item mb-3" *ngFor="let faq of Listadofaq; let i = index;">
-			<h2 class="accordion-header" id="heading{{i}}">
-				<button class="accordion-button" type="button" data-bs-toggle="collapse" [attr.data-bs-target]="'#collapse' + i" aria-expanded="false" [attr.aria-controls]="'collapse' + i">
-				<h3 class="text-primary">{{ faq.pregunta }}</h3>
-				</button>
-			</h2>
-			<div [id]="'collapse' + i" class="accordion-collapse collapse" [attr.aria-labelledby]="'heading' + i" [attr.data-bs-parent]="'#accordionExample'">
-				<div class="accordion-body">
-				{{ faq.respuesta }}
-				</div>
-			</div>
-			</div>
-		</div>
-	</div>
+    <a class="text-link" routerLink="/productos">Ver la colección</a>
+  </div>
+
+  <div>
+    <!-- Cargando -->
+    <div class="lista" *ngIf="cargando" aria-busy="true" aria-label="Cargando preguntas">
+      <div class="skeleton" *ngFor="let _ of [1, 2, 3, 4, 5]"></div>
+    </div>
+
+    <!-- Error -->
+    <div class="vacio" *ngIf="!cargando && error" role="status">
+      <p>No pudimos cargar las preguntas en este momento.</p>
+      <button type="button" class="text-link" (click)="ObtenerFaq()">Intentar de nuevo</button>
+    </div>
+
+    <!-- Sin resultados -->
+    <div class="vacio" *ngIf="!cargando && !error && !filtradas.length" role="status">
+      <p *ngIf="termino">Ninguna pregunta coincide con «{{ termino }}».</p>
+      <p *ngIf="!termino">Todavía no hay preguntas publicadas.</p>
+      <button type="button" class="text-link" *ngIf="termino" (click)="termino = ''">Ver todas</button>
+    </div>
+
+    <div class="lista" *ngIf="!cargando && !error && filtradas.length">
+      <details *ngFor="let faq of filtradas; let i = index; trackBy: porPregunta" [open]="i === 0 && !termino">
+        <summary>{{ faq.pregunta }}<span aria-hidden="true">+</span></summary>
+        <p>{{ faq.respuesta }}</p>
+      </details>
+    </div>
+  </div>
 </section>
-  

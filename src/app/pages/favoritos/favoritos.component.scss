@@ -1,0 +1,99 @@
+// /favoritos con el diseño del catálogo (mockup/index.css).
+// Colores y fuentes (--ink, --wine, --serif...) vienen de src/assets/css/custom-styles.scss.
+
+:host { display: block; }
+
+h1, h2, p, dl, dd { margin: 0; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: inherit; }
+
+$gutter: clamp(24px, 5vw, 80px);
+
+.eyebrow {
+  margin: 0 0 24px;
+  font-size: 10px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+}
+em { color: var(--wine); font-weight: 400; }
+
+.text-link { position: relative; font-size: 12px; }
+.text-link::after {
+  content: ""; position: absolute; left: 0; right: 100%; bottom: -5px;
+  border-bottom: 1px solid; transition: right .25s ease;
+}
+.text-link:hover::after { right: 0; }
+
+.button {
+  display: inline-flex; align-items: center; gap: 20px;
+  padding: 16px 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .09em;
+  transition: background-color .25s ease;
+}
+.button-dark { background: var(--ink); color: #fff; }
+.button-dark:hover { background: var(--wine); color: #fff; }
+
+// ---------- Encabezado ----------
+.pagina-header {
+  display: grid; grid-template-columns: 1.3fr .7fr; align-items: end; gap: 40px;
+  padding: 90px $gutter 60px;
+  border-bottom: 1px solid var(--line);
+
+  h1 {
+    font-family: var(--serif); font-weight: 400; line-height: .91; letter-spacing: -.025em;
+    font-size: clamp(48px, 5.5vw, 82px);
+  }
+}
+.pagina-resumen {
+  justify-self: end; max-width: 400px; display: grid; gap: 28px;
+  > p { color: #68736d; font-size: 13px; line-height: 1.65; }
+  dt { font-family: var(--serif); font-size: 30px; font-weight: 400; color: var(--wine); line-height: 1; }
+  dd { margin-top: 6px; font-size: 9px; text-transform: uppercase; letter-spacing: .12em; color: #66726b; }
+}
+
+// ---------- Contenido ----------
+.favoritos { padding: 48px $gutter 40px; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+.nota {
+  display: flex; align-items: center; gap: 12px; margin-top: 32px;
+  color: #68736d; font-size: 12px;
+  svg { flex: none; color: var(--wine); }
+}
+
+.vacio {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 80px 24px; background: var(--cream);
+
+  h2 {
+    font-family: var(--serif); font-weight: 400; line-height: 1; letter-spacing: -.02em;
+    font-size: clamp(34px, 3.6vw, 52px); margin: 26px 0 16px;
+  }
+  > p { color: #68736d; font-size: 13px; line-height: 1.65; max-width: 420px; }
+}
+.vacio-icono {
+  width: 84px; height: 84px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid var(--line); color: var(--wine);
+}
+.vacio-acciones {
+  display: flex; flex-direction: column; align-items: center; gap: 26px; margin-top: 34px;
+}
+
+// ---------- Responsive ----------
+@media (max-width: 1100px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .pagina-header { grid-template-columns: 1fr; padding: 60px 24px 40px; }
+  .pagina-resumen { justify-self: start; }
+  .favoritos { padding: 28px 24px 24px; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; }
+  .vacio { padding: 56px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

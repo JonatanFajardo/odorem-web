@@ -1,0 +1,14 @@
+// Estrellas de trazo fino, en el dorado de las reseñas de la home (#b4773c).
+:host { display: inline-flex; vertical-align: middle; }
+
+.calificacion {
+  display: inline-flex; align-items: center; gap: 2px;
+  color: #b4773c;
+}
+
+svg {
+  width: var(--estrella, 16px); height: var(--estrella, 16px);
+  flex: none; display: block;
+}
+
+.llena { fill: currentColor; }

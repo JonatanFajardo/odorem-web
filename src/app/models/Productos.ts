@@ -11,6 +11,26 @@ export interface IProductos {
   categoria: string;
   //local
   cantidad:number;
+
+  // Datos de perfumería (la API los manda en ObtenerProductosCards; pueden venir vacíos)
+  idMarca?: number | null;
+  /** 'M' | 'F' */
+  sexo?: string | null;
+  /** 'Masculino' | 'Femenino' */
+  nombreGenero?: string | null;
+  anioLanzamiento?: number | null;
+  /** Concentración: 1 EDT, 2 EDP, 3 Parfum, 4 Desodorante, 5 Eau de Cologne, 6 Cologne, 7 Body Mist, 8 Body Lotion */
+  idTipoFragancia?: number | null;
+  /** Nombre de la concentración, ej. 'Eau de Parfum' */
+  tipoFragancia?: string | null;
+  /** Familia olfativa (el texto va en `categoria`, ej. 'Floral oriental') */
+  idCategoria?: number | null;
+  /** Notas separadas por coma, ej. 'Mandarina, Notas acuáticas, Notas verdes' */
+  notasPrincipales?: string | null;
+  /** Calificación entera de 1 a 5 */
+  rating?: number | null;
+  /** Tamaño del frasco en ml (la API lo saca del nombre de la foto: '...-100-ml_...') */
+  mililitros?: number | null;
 }
 
 export class Productos implements IProductos {

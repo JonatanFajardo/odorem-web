@@ -1,0 +1,92 @@
+// Bloque de compra (tamaño, cantidad, añadir). Tokens en src/assets/css/custom-styles.scss.
+:host { display: block; }
+
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button { border: 0; padding: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+
+legend {
+  float: none; width: auto; margin: 0 0 14px; padding: 0;
+  font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+  line-height: 1.4;
+}
+
+// ---------- Tamaños ----------
+.chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 8px; }
+
+.chip {
+  position: relative; display: grid; gap: 8px; align-content: start;
+  min-height: 44px; padding: 14px 16px;
+  border: 1px solid var(--line); cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease;
+
+  input { position: absolute; opacity: 0; pointer-events: none; }
+  &:hover { border-color: var(--ink); }
+  &.activo { border-color: var(--ink); background: var(--cream); box-shadow: inset 0 0 0 1px var(--ink); }
+}
+// Foco visible solo con teclado (el input está oculto)
+.chip-foco { position: absolute; inset: 0; pointer-events: none; }
+input:focus-visible + .chip-foco { outline: 2px solid #a54c67; outline-offset: 3px; }
+
+.chip-etiqueta {
+  font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  small { font-size: inherit; font-weight: 400; color: #68736d; text-transform: none; letter-spacing: 0; }
+}
+.chip-precio { font-family: var(--serif); font-size: 24px; line-height: 1; }
+
+.decant-ayuda {
+  margin-top: 14px; padding-left: 12px; border-left: 1px solid var(--wine);
+  font-size: 12px; line-height: 1.6; color: #5f6b65;
+  strong { font-weight: 600; color: var(--ink); }
+}
+
+// ---------- Solo precio ----------
+.precio {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px;
+  font-family: var(--serif); font-size: 34px; line-height: 1;
+  small { font-family: var(--sans); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #68736d; }
+}
+
+// ---------- Cantidad + añadir ----------
+.compra { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+.cantidad {
+  display: flex; align-items: stretch; border: 1px solid var(--ink);
+  button {
+    width: 44px; min-height: 48px; display: grid; place-items: center;
+    transition: color .2s ease, background-color .2s ease;
+    &:hover:not(:disabled) { background: var(--cream); color: var(--wine); }
+    &:disabled { color: #b4bab6; cursor: default; }
+  }
+  output { min-width: 32px; display: grid; place-items: center; font-size: 14px; font-variant-numeric: tabular-nums; }
+}
+
+.add-button {
+  flex: 1 1 220px; min-height: 50px; padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  background: var(--ink); color: #fff;
+  font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  transition: background-color .25s ease;
+  &:hover { background: var(--wine); }
+}
+.add-icono { font-size: 20px; font-weight: 400; line-height: .5; }
+.add-total { font-weight: 500; letter-spacing: .04em; }
+
+// ---------- Enlaces secundarios ----------
+.secundarios { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; margin-top: 16px; }
+
+.text-link {
+  position: relative; display: inline-flex; align-items: center; gap: 9px; min-height: 44px;
+  font-size: 12px;
+  &::after {
+    content: ""; position: absolute; left: 0; right: 100%; bottom: 8px;
+    border-bottom: 1px solid; transition: right .25s ease;
+  }
+  &:hover { color: var(--wine); }
+  &:hover::after { right: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

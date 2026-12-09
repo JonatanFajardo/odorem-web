@@ -1,309 +1,186 @@
-<!-- HERO SECTION -->
-<section class="products-hero">
-  <div class="container">
-    <div class="row align-items-center">
-      <div class="col-lg-6">
-        <div class="hero-content">
-          <span class="hero-badge">🛍️ Nuestra Colección</span>
-          <h1 class="hero-title">Encuentra Tu <span class="text-gradient">Fragancia Perfecta</span></h1>
-          <p class="hero-description">
-            Explora más de 500 fragancias de las mejores marcas del mundo. 
-            Usa nuestros filtros avanzados para encontrar exactamente lo que buscas.
-          </p>
-          <div class="hero-stats">
-            <div class="row">
-              <div class="col-4 text-center">
-                <h4 class="stat-number">{{ productosFiltrados.length }}</h4>
-                <p class="stat-label">Productos</p>
-              </div>
-              <div class="col-4 text-center">
-                <h4 class="stat-number">{{ marcas.length }}</h4>
-                <p class="stat-label">Marcas</p>
-              </div>
-              <div class="col-4 text-center">
-                <h4 class="stat-number">100%</h4>
-                <p class="stat-label">Originales</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-6">
-        <div class="hero-image">
-          <img src="assets/images/1416.jpg" alt="Perfumes Collection" class="img-fluid rounded-4 shadow-lg">
-        </div>
-      </div>
-    </div>
+<!-- Catálogo con el diseño de la home (mockup/index.html) -->
+<section class="catalogo-header">
+  <div>
+    <p class="eyebrow">La colección</p>
+    <h1>Encuentra tu<br /><em>firma olfativa.</em></h1>
+  </div>
+  <div class="catalogo-resumen">
+    <p>Fragancias originales de las casas más reconocidas. Filtra por familia olfativa, marca o precio y encuentra la tuya.</p>
+    <dl>
+      <div><dt>{{ productos.length }}</dt><dd>Fragancias</dd></div>
+      <div><dt>{{ marcas.length }}</dt><dd>Marcas</dd></div>
+      <div><dt>100%</dt><dd>Originales</dd></div>
+    </dl>
   </div>
 </section>
 
-<!-- PRODUCTS SECTION -->
-<section class="products-section py-5 px-4">
-  <div class="">
-    <div class="row">
-      <!-- SIDEBAR FILTERS -->
-      <div class="col-lg-3 col-md-4">
-        <div class="filters-sidebar">
-          <div class="filters-header">
-            <h4><i class="fas fa-filter me-2"></i>Filtros</h4>
-            <button class="btn btn-sm btn-outline-primary" (click)="limpiarFiltros()">
-              <i class="fas fa-refresh me-1"></i>Limpiar
-            </button>
-          </div>
+<section class="catalogo">
+  <!-- FILTROS -->
+  <aside class="filtros" id="filtros" [class.abierto]="filtrosAbiertos" aria-label="Filtros">
+    <div class="filtros-header">
+      <h2>Filtros</h2>
+      <button type="button" class="text-link" (click)="limpiarFiltros()" [disabled]="!filtrosActivos">Limpiar</button>
+    </div>
 
-          <!-- PRICE FILTER -->
-          <div class="filter-card">
-            <h5 class="filter-title">
-              <i class="fas fa-dollar-sign me-2"></i>Rango de Precio
-            </h5>
-            <div class="price-range">
-              <div class="range-slider">
-                <input type="range" class="form-range modern-range" id="priceRange" min="0" max="5000" />
-              </div>
-              <div class="price-inputs">
-                <div class="input-group">
-                  <span class="input-group-text">L.</span>
-                  <input type="number" class="form-control" [(ngModel)]="precioMinimo" placeholder="Mín">
-                </div>
-                <span class="price-separator">-</span>
-                <div class="input-group">
-                  <span class="input-group-text">L.</span>
-                  <input type="number" class="form-control" [(ngModel)]="precioMaximo" placeholder="Máx">
-                </div>
-              </div>
-              <button class="btn btn-primary btn-sm w-100 mt-3" (click)="filtrarProductos()">
-                <i class="fas fa-search me-1"></i>Aplicar Filtro
-              </button>
-            </div>
-          </div>
+    <!-- Género, familia olfativa, concentración y tamaño: las opciones salen de los productos cargados -->
+    <div class="filtro" *ngFor="let grupo of gruposVisibles">
+      <h3 [id]="'filtro-' + grupo.param">{{ grupo.titulo }} <small *ngIf="grupo.seleccion.size">· {{ grupo.seleccion.size }}</small></h3>
+      <ul class="opciones" role="group" [id]="'opciones-' + grupo.param" [attr.aria-labelledby]="'filtro-' + grupo.param">
+        <li *ngFor="let opcion of opcionesVisibles(grupo)">
+          <label>
+            <input type="checkbox" [checked]="grupo.seleccion.has(opcion.clave)" (change)="alternarOpcion(grupo, opcion)" />
+            <span class="check" aria-hidden="true"></span>
+            <span class="opcion-nombre">{{ opcion.etiqueta }}</span>
+            <span class="opcion-cantidad">{{ opcion.cantidad }}</span>
+          </label>
+        </li>
+      </ul>
+      <button type="button" class="text-link ver-todas" *ngIf="grupo.limite && grupo.opciones.length > grupo.limite"
+        (click)="grupo.verTodas = !grupo.verTodas"
+        [attr.aria-expanded]="grupo.verTodas" [attr.aria-controls]="'opciones-' + grupo.param">
+        {{ grupo.verTodas ? 'Ver menos' : 'Ver todas (' + grupo.opciones.length + ')' }}
+      </button>
+    </div>
 
-          <!-- BRANDS FILTER -->
-          <div class="filter-card">
-            <h5 class="filter-title">
-              <i class="fas fa-tags me-2"></i>Marcas
-              <span class="filter-count">({{ marcas.length }})</span>
-            </h5>
-            <div class="brands-filter">
-              <div class="search-brands">
-                <div class="input-group input-group-sm">
-                  <span class="input-group-text">
-                    <i class="fas fa-search"></i>
-                  </span>
-                  <input type="text" class="form-control" placeholder="Buscar marca..." #searchBrand>
-                </div>
-              </div>
-              <div class="brands-list">
-                <div class="brand-item" *ngFor="let marca of marcas">
-                  <label class="modern-checkbox">
-                    <input 
-                      type="checkbox" 
-                      [(ngModel)]="marca.checked" 
-                      (change)="filtrarProductos()"
-                    >
-                    <span class="checkmark"></span>
-                    <span class="brand-name">{{ marca.nombre }}</span>
-                  </label>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- QUICK FILTERS -->
-          <div class="filter-card">
-            <h5 class="filter-title">
-              <i class="fas fa-star me-2"></i>Filtros Rápidos
-            </h5>
-            <div class="quick-filters">
-              <button class="filter-chip">
-                <i class="fas fa-fire me-1"></i>Más Vendidos
-              </button>
-              <button class="filter-chip">
-                <i class="fas fa-tag me-1"></i>En Oferta
-              </button>
-              <button class="filter-chip">
-                <i class="fas fa-star me-1"></i>Mejor Valorados
-              </button>
-              <button class="filter-chip">
-                <i class="fas fa-plus me-1"></i>Nuevos
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- PRODUCTS GRID -->
-      <div class="col-lg-9 col-md-8">
-        <!-- PRODUCTS HEADER -->
-        <div class="products-header">
-          <div class="results-info">
-            <h3>Productos Encontrados</h3>
-            <p>{{ productosFiltrados.length }} productos disponibles</p>
-          </div>
-          
-          <!-- SEARCH BAR -->
-          <div class="search-container">
-            <div class="input-group search-input">
-              <span class="input-group-text">
-                <i class="fas fa-search"></i>
-              </span>
-              <input 
-                type="text" 
-                class="form-control" 
-                placeholder="Buscar productos por nombre..."
-                [(ngModel)]="terminoBusqueda"
-                (input)="filtrarProductos()"
-              >
-              <button 
-                class="btn btn-outline-secondary" 
-                type="button"
-                *ngIf="terminoBusqueda"
-                (click)="limpiarBusqueda()"
-              >
-                <i class="fas fa-times"></i>
-              </button>
-            </div>
-          </div>
-          <div class="products-controls">
-            <div class="sort-dropdown">
-              <select class="form-select modern-select">
-                <option value="0">Más Relevantes</option>
-                <option value="1">Precio: Menor a Mayor</option>
-                <option value="2">Precio: Mayor a Menor</option>
-                <option value="3">Más Populares</option>
-                <option value="4">Mejor Valorados</option>
-                <option value="5">Más Recientes</option>
-              </select>
-            </div>
-            <div class="view-toggle">
-              <button 
-                class="btn btn-view" 
-                [class.active]="vistaActual === 'list'"
-                title="Vista Lista"
-                (click)="cambiarVista('list')"
-              >
-                <i class="fas fa-list"></i>
-              </button>
-              <button 
-                class="btn btn-view" 
-                [class.active]="vistaActual === 'grid'"
-                title="Vista Cuadrícula"
-                (click)="cambiarVista('grid')"
-              >
-                <i class="fas fa-th-large"></i>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- PRODUCTS GRID -->
-        <div class="products-grid" [ngClass]="'view-' + vistaActual">
-          <!-- Vista de Cuadrícula -->
-          <div class="row g-4" *ngIf="vistaActual === 'grid'">
-            <div 
-              class="col-lg-4 col-md-6 col-sm-6" 
-              *ngFor="let producto of productosFiltrados | paginate: { 
-                id: 'some_id', 
-                itemsPerPage: 12, 
-                currentPage: page 
-              }; let i = index"
-            >
-              <app-product-card-v2 [producto]="producto"></app-product-card-v2>
-            </div>
-          </div>
-
-          <!-- Vista de Lista -->
-          <div class="products-list" *ngIf="vistaActual === 'list'">
-            <div 
-              class="product-list-item"
-              *ngFor="let producto of productosFiltrados | paginate: { 
-                id: 'some_id', 
-                itemsPerPage: 12, 
-                currentPage: page 
-              }; let i = index"
-            >
-              <div class="product-image" (click)="redirectToProductosDetalle(producto.idProducto)">
-                <img [src]="producto.linkDocumento" [alt]="producto.nombre" class="img-fluid">
-              </div>
-              <div class="product-info">
-                <div class="product-header">
-                  <h5 class="product-title" (click)="redirectToProductosDetalle(producto.idProducto)">{{ producto.nombre }}</h5>
-                  <span class="product-brand">{{ producto.marca }}</span>
-                </div>
-                <p class="product-description">{{ producto.description }}</p>
-                <div class="product-details">
-                  <span class="product-category">
-                    <i class="fas fa-tag me-1"></i>{{ producto.categoria }}
-                  </span>
-                  <span class="product-size" *ngIf="producto.medida">
-                    <i class="fas fa-ruler me-1"></i>{{ producto.medida }}
-                  </span>
-                </div>
-              </div>
-              <div class="product-actions">
-                <div class="product-price">
-                  <span class="price">L. {{ producto.precio | number:'1.2-2' }}</span>
-                </div>
-                <div class="action-buttons">
-                  <button 
-                    class="btn btn-outline-primary btn-sm" 
-                    title="Ver detalles"
-                    (click)="redirectToProductosDetalle(producto.idProducto)"
-                  >
-                    <i class="fas fa-eye"></i>
-                  </button>
-                  <button class="btn btn-primary btn-sm" title="Agregar al carrito">
-                    <i class="fas fa-shopping-cart"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- NO PRODUCTS FOUND -->
-          <div class="no-products" *ngIf="productosFiltrados.length === 0">
-            <div class="text-center py-5">
-              <i class="fas fa-search fa-3x text-muted mb-3"></i>
-              <h4>No se encontraron productos</h4>
-              <p class="text-muted">Intenta ajustar tus filtros para ver más resultados</p>
-              <button class="btn btn-primary" (click)="limpiarFiltros()">
-                <i class="fas fa-refresh me-2"></i>Limpiar Filtros
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- PAGINATION -->
-        <div class="products-pagination" *ngIf="productosFiltrados.length > 0">
-          <nav aria-label="Paginación de productos">
-            <pagination-controls
-              id="some_id"
-              (pageChange)="pageChange($event)"
-              previousLabel="Anterior"
-              nextLabel="Siguiente"
-              screenReaderPaginationLabel="Paginación"
-              screenReaderPageLabel="página"
-              screenReaderCurrentLabel="Estás en la página"
-              class="modern-pagination"
-            ></pagination-controls>
-          </nav>
-        </div>
+    <div class="filtro">
+      <h3>Precio (HNL)</h3>
+      <div class="precio">
+        <label>
+          <span>Mínimo</span>
+          <input type="number" inputmode="numeric" min="0" step="50" placeholder="400"
+            [(ngModel)]="precioMinimo" (ngModelChange)="filtrarProductos()" />
+        </label>
+        <span aria-hidden="true">—</span>
+        <label>
+          <span>Máximo</span>
+          <input type="number" inputmode="numeric" min="0" step="50" placeholder="4,400"
+            [(ngModel)]="precioMaximo" (ngModelChange)="filtrarProductos()" />
+        </label>
       </div>
     </div>
+
+    <div class="filtro">
+      <h3>Marcas <small *ngIf="marcasSeleccionadas">· {{ marcasSeleccionadas }}</small></h3>
+      <input class="buscar-marca" type="search" placeholder="Buscar marca" aria-label="Buscar marca"
+        [(ngModel)]="terminoMarca" />
+      <ul class="marcas">
+        <li *ngFor="let marca of marcasVisibles">
+          <label>
+            <input type="checkbox" [(ngModel)]="marca.checked" (change)="filtrarProductos()" />
+            <span class="check" aria-hidden="true"></span>
+            <span class="marca-nombre">{{ marca.nombre }}</span>
+            <span class="marca-cantidad">{{ marca.cantidad }}</span>
+          </label>
+        </li>
+        <li class="marcas-vacio" *ngIf="marcas.length && !marcasVisibles.length">Ninguna marca coincide.</li>
+      </ul>
+    </div>
+
+    <button type="button" class="ver-resultados" (click)="filtrosAbiertos = false">
+      Ver {{ productosFiltrados.length }} fragancias
+    </button>
+  </aside>
+
+  <!-- RESULTADOS -->
+  <div class="resultados" #resultados>
+    <div class="toolbar">
+      <p class="conteo"><strong>{{ productosFiltrados.length }}</strong> {{ productosFiltrados.length === 1 ? 'fragancia' : 'fragancias' }}</p>
+
+      <label class="buscar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6" /><path d="m16 16 4 4" /></svg>
+        <input type="search" placeholder="Busca por nombre, marca o nota" aria-label="Buscar por nombre, marca, nota o familia olfativa"
+          [(ngModel)]="terminoBusqueda" (ngModelChange)="aplicarFiltros()" />
+        <button type="button" *ngIf="terminoBusqueda" (click)="limpiarBusqueda()" aria-label="Borrar búsqueda">×</button>
+      </label>
+
+      <button type="button" class="abrir-filtros" (click)="filtrosAbiertos = !filtrosAbiertos"
+        [attr.aria-expanded]="filtrosAbiertos" aria-controls="filtros">
+        Filtros<span *ngIf="filtrosActivos"> · {{ filtrosActivos }}</span>
+      </button>
+
+      <label class="orden">
+        <span>Ordenar</span>
+        <select [(ngModel)]="orden" (ngModelChange)="aplicarFiltros()">
+          <option value="relevancia">Destacados</option>
+          <option value="rating" *ngIf="hayRating">Mejor valorados</option>
+          <option value="recientes" *ngIf="hayAnio">Más recientes</option>
+          <option value="precio-asc">Precio: menor a mayor</option>
+          <option value="precio-desc">Precio: mayor a menor</option>
+          <option value="nombre">Nombre: A–Z</option>
+        </select>
+      </label>
+
+      <div class="vista" role="group" aria-label="Vista">
+        <button type="button" [class.active]="vistaActual === 'grid'" [attr.aria-pressed]="vistaActual === 'grid'"
+          (click)="cambiarVista('grid')" title="Cuadrícula" aria-label="Vista en cuadrícula">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" /><rect x="13.5" y="4" width="6.5" height="6.5" /><rect x="4" y="13.5" width="6.5" height="6.5" /><rect x="13.5" y="13.5" width="6.5" height="6.5" /></svg>
+        </button>
+        <button type="button" [class.active]="vistaActual === 'list'" [attr.aria-pressed]="vistaActual === 'list'"
+          (click)="cambiarVista('list')" title="Lista" aria-label="Vista en lista">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Cargando -->
+    <div class="grid" *ngIf="cargando" aria-busy="true" aria-label="Cargando productos">
+      <div class="skeleton" *ngFor="let _ of [1, 2, 3, 4, 5, 6]" aria-hidden="true"></div>
+    </div>
+
+    <!-- Error -->
+    <div class="vacio" *ngIf="!cargando && errorCarga" role="status">
+      <p>No pudimos cargar la colección en este momento.</p>
+      <button type="button" class="text-link" (click)="ObtenerProductosCards()">Intentar de nuevo</button>
+    </div>
+
+    <!-- Sin resultados -->
+    <div class="vacio" *ngIf="!cargando && !errorCarga && productosFiltrados.length === 0" role="status">
+      <p>No encontramos fragancias con esos filtros.</p>
+      <button type="button" class="text-link" (click)="limpiarFiltros()">Limpiar filtros</button>
+    </div>
+
+    <!-- Cuadrícula -->
+    <div class="grid" *ngIf="!cargando && vistaActual === 'grid' && productosFiltrados.length">
+      <app-product-card-v2
+        *ngFor="let producto of productosFiltrados | paginate: { id: 'catalogo', itemsPerPage: porPagina, currentPage: page }"
+        [producto]="producto"></app-product-card-v2>
+    </div>
+
+    <!-- Lista -->
+    <ul class="lista" *ngIf="!cargando && vistaActual === 'list' && productosFiltrados.length">
+      <li *ngFor="let producto of productosFiltrados | paginate: { id: 'catalogo', itemsPerPage: porPagina, currentPage: page }">
+        <a class="lista-img" [routerLink]="['/productos-detalle', producto.idProducto]" tabindex="-1" aria-hidden="true">
+          <img [src]="producto.linkDocumento" alt="" loading="lazy" (error)="onImagenError($event)" />
+        </a>
+        <div class="lista-info">
+          <p class="lista-marca">{{ producto.marca }}</p>
+          <h3><a [routerLink]="['/productos-detalle', producto.idProducto]">{{ producto.nombre }}</a></h3>
+          <p class="lista-ficha" *ngIf="fichaProducto(producto) as ficha">{{ ficha }}</p>
+          <p class="lista-desc" *ngIf="producto.description">{{ producto.description }}</p>
+        </div>
+        <div class="lista-compra">
+          <strong>{{ producto.precio | currency:'HNL ':'symbol':'1.0-2' }}</strong>
+          <button type="button" class="add-button" (click)="agregarAlCarrito(producto)"
+            [attr.aria-label]="'Añadir ' + producto.nombre + ' a la bolsa'">
+            <ng-container *ngIf="!agregados.has(producto.idProducto); else agregado">Añadir a la bolsa <span aria-hidden="true">+</span></ng-container>
+            <ng-template #agregado>Añadido <span aria-hidden="true">✓</span></ng-template>
+          </button>
+        </div>
+      </li>
+    </ul>
+
+    <nav class="paginacion" *ngIf="!cargando && productosFiltrados.length > porPagina" aria-label="Paginación de productos">
+      <pagination-controls
+        id="catalogo"
+        (pageChange)="pageChange($event)"
+        previousLabel="Anterior"
+        nextLabel="Siguiente"
+        screenReaderPaginationLabel="Paginación"
+        screenReaderPageLabel="página"
+        screenReaderCurrentLabel="Estás en la página"
+        [maxSize]="7"
+        [autoHide]="true"
+      ></pagination-controls>
+    </nav>
   </div>
 </section>
-
-<!-- FEATURED SECTION -->
-<section class="featured-section py-5">
-  <div class="container">
-    <div class="text-center mb-5">
-      <span class="section-badge">Recomendado para ti</span>
-      <h2 class="section-title">También te puede interesar</h2>
-      <p class="section-description">Productos similares que otros clientes han comprado</p>
-    </div>
-    <div class="row g-4">
-      <div class="col-lg-3 col-md-6" *ngFor="let producto of productosFiltrados.slice(0, 4)">
-        <app-product-card-v2 [producto]="producto"></app-product-card-v2>
-      </div>
-    </div>
-  </div>
-</section> 

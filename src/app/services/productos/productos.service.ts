@@ -33,7 +33,8 @@ export class ProductosService extends BaseService{
   public ObtenerProductosSimilares(cantidad:number):Observable<Productos[]>{
     const url = `${environment.apiOdorem}Productos/ObtenerProductosSimilares/${cantidad}`;
     return this.http.get<Productos[]>(url).pipe(map(data=>data as Productos[]),
-    retry(),
+    // Reintento acotado: retry() sin límite repetía la petición en bucle si la API no respondía
+    retry({ count: 2, delay: 1500 }),
     delay(3000),
     catchError(this.handleErrors.bind(this)));
   }

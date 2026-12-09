@@ -15,7 +15,7 @@
   }
   
   .navbar-brand {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--serif);
     font-weight: 700;
     font-size: 1.8rem;
     color: #015958 !important;
@@ -29,7 +29,7 @@
   
   .navbar-nav {
     .nav-link {
-      font-family: 'Montserrat', sans-serif;
+      font-family: var(--sans);
       font-weight: 500;
       color: #2c2c2c !important;
       margin: 0 15px;
@@ -165,7 +165,7 @@
   margin-top: 10px;
   
   .dropdown-item {
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--sans);
     font-weight: 400;
     color: #2c2c2c;
     padding: 10px 25px;

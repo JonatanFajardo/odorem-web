@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Odórem | Perfumería de autor</title>
+  <link rel="stylesheet" href="./src/index.css">
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+    <main id="root">
+      <div class="announcement">Envío gratis en compras superiores a HNL 2,000</div>
+      <header class="site-header">
+        <button class="icon-button mobile-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="navigation">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+        <a class="brand" href="#inicio">ODÓREM<span>PARFUMERIE</span></a>
+        <nav class="nav" id="navigation">
+          <a href="#coleccion">Colección</a>
+          <a href="#historia">Nuestra esencia</a>
+          <a href="#journal">Journal</a>
+        </nav>
+        <div class="header-actions">
+          <button class="icon-button search-button" aria-label="Buscar" aria-expanded="false" aria-controls="catalog-search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6" /><path d="m16 16 4 4" /></svg></button>
+          <div class="cart-button" role="status">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z" /><path d="M9 9V6a3 3 0 0 1 6 0v3" /></svg><span>Bolsa</span><b id="cart-count">0</b>
+          </div>
+        </div>
+      </header>
+
+      <section class="hero" id="inicio">
+        <div class="hero-copy">
+          <p class="eyebrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c.5 5.5 2.5 7.5 8 8-5.5.5-7.5 2.5-8 8-.5-5.5-2.5-7.5-8-8 5.5-.5 7.5-2.5 8-8Z" /></svg> El favorito de la colección</p>
+          <h1>Santal<br /><em>Obscur.</em></h1>
+          <p class="hero-description">Sándalo cremoso, rosa oscura y ámbar. Una estela cálida que permanece contigo hasta la noche.</p>
+          <div class="hero-rating"><span>★★★★★</span><strong>4.9</strong><a href="#resenas">128 reseñas verificadas</a></div>
+          <div class="hero-price"><s>HNL 3,350</s><strong>HNL 2,850</strong><span>Ahorras 15%</span></div>
+          <div class="hero-actions">
+            <button class="button button-dark" data-add="1">Comprar ahora <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg></button>
+            <a class="text-link" href="#notas">Conocer sus notas</a>
+          </div>
+          <div class="hero-foot">
+            <div><strong>✓</strong><span>Pago seguro</span></div>
+            <div><strong>✓</strong><span>Producto original</span></div>
+            <div><strong>✓</strong><span>Garantía Odórem</span></div>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="./odore-hero.png" alt="Dos perfumes de autor sobre un pedestal de piedra" />
+          <div class="image-note"><span>01</span><p>Una selección íntima de aromas con carácter.</p></div>
+        </div>
+      </section>
+
+      <section class="marquee" aria-label="Valores de marca">
+        <div>PERFUMERÍA DE AUTOR <span>✦</span> AROMAS QUE TRASCIENDEN <span>✦</span> CURADURÍA EXCEPCIONAL <span>✦</span></div>
+      </section>
+
+      <section class="quick-benefits" aria-label="Beneficios de compra">
+        <div><b>8h+</b><span>Duración en piel</span></div>
+        <div><b>100%</b><span>Original garantizado</span></div>
+        <div><b>24–48h</b><span>Envío nacional</span></div>
+        <div><b>30 días</b><span>Devolución gratis</span></div>
+      </section>
+
+      <section class="scent-pyramid section" id="notas">
+        <div class="pyramid-intro">
+          <p class="eyebrow">Pirámide olfativa</p>
+          <h2>Tres actos.<br /><em>Una impresión.</em></h2>
+          <p>Santal Obscur evoluciona contigo: luminoso al inicio, envolvente en el corazón y profundo al final.</p>
+        </div>
+        <div class="pyramid-steps">
+          <div><span>01 · Salida</span><strong>Bergamota</strong><small>Fresca y luminosa</small></div>
+          <div><span>02 · Corazón</span><strong>Rosa oscura</strong><small>Intensa y aterciopelada</small></div>
+          <div><span>03 · Fondo</span><strong>Sándalo</strong><small>Cálido y persistente</small></div>
+        </div>
+      </section>
+
+      <section class="reviews section" id="resenas">
+        <div class="reviews-heading">
+          <div><p class="eyebrow">Experiencias reales</p><h2>Lo dicen quienes<br /><em>ya lo llevan.</em></h2></div>
+          <div class="rating-summary"><strong>4.9</strong><span>★★★★★</span><small>Basado en 128 reseñas verificadas</small></div>
+        </div>
+        <div class="review-grid">
+          <article><div class="review-photo photo-one"><span>MG</span></div><div><span class="stars">★★★★★</span><blockquote>“Elegante sin ser pesado. Me preguntaron tres veces qué perfume llevaba.”</blockquote><p><strong>María G.</strong> · Compra verificada</p></div></article>
+          <article><div class="review-photo photo-two"><span>CR</span></div><div><span class="stars">★★★★★</span><blockquote>“Lo usé por la mañana y todavía se sentía al volver a casa. El empaque también es precioso.”</blockquote><p><strong>Carlos R.</strong> · Compra verificada</p></div></article>
+          <article><div class="review-photo photo-three"><span>AM</span></div><div><span class="stars">★★★★★</span><blockquote>“Tiene personalidad y no huele como todo lo demás. Ya pedí el segundo frasco.”</blockquote><p><strong>Ana M.</strong> · Compra verificada</p></div></article>
+        </div>
+      </section>
+
+      <section class="collection section" id="coleccion">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Selección de la casa</p>
+            <h2>Encuentra tu próxima<br /><em>firma olfativa.</em></h2>
+          </div>
+          <p>Desde composiciones luminosas hasta acordes profundos. Cuatro historias para llevar sobre la piel.</p>
+        </div>
+        <label id="catalog-search" hidden>Buscar en la colección <input type="search" id="product-query"></label>
+        <p id="no-results" hidden>No encontramos perfumes con ese nombre o nota.</p>
+        <div class="product-grid">
+          <article class="product-card">
+            <button class="favorite" aria-pressed="false" aria-label="Guardar Santal Obscur"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" /></svg></button>
+            <span class="product-number">01</span>
+            <div class="product-art" aria-hidden="true"><div class="bottle bottle-round" style="--bottle: #7f1d35">
+              <div class="bottle-cap"></div><div class="bottle-glass"><div class="bottle-label"><span>ODÓREM</span><small>PARFUM 1</small></div></div>
+            </div></div>
+            <div class="product-info"><div><p>Sándalo · Ámbar</p><h3>Santal Obscur</h3></div><strong>HNL 2,850</strong></div>
+            <button class="add-button" data-add="1">Añadir a la bolsa <span>+</span></button>
+          </article>
+          <article class="product-card">
+            <button class="favorite" aria-pressed="false" aria-label="Guardar Jardin Nº 7"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" /></svg></button>
+            <span class="product-number">02</span>
+            <div class="product-art" aria-hidden="true"><div class="bottle bottle-square" style="--bottle: #40594a">
+              <div class="bottle-cap"></div><div class="bottle-glass"><div class="bottle-label"><span>ODÓREM</span><small>PARFUM 2</small></div></div>
+            </div></div>
+            <div class="product-info"><div><p>Higo · Vetiver</p><h3>Jardin Nº 7</h3></div><strong>HNL 2,420</strong></div>
+            <button class="add-button" data-add="1">Añadir a la bolsa <span>+</span></button>
+          </article>
+          <article class="product-card">
+            <button class="favorite" aria-pressed="false" aria-label="Guardar Neroli Alba"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" /></svg></button>
+            <span class="product-number">03</span>
+            <div class="product-art" aria-hidden="true"><div class="bottle bottle-tall" style="--bottle: #c18a4a">
+              <div class="bottle-cap"></div><div class="bottle-glass"><div class="bottle-label"><span>ODÓREM</span><small>PARFUM 3</small></div></div>
+            </div></div>
+            <div class="product-info"><div><p>Neroli · Almizcle</p><h3>Neroli Alba</h3></div><strong>HNL 2,150</strong></div>
+            <button class="add-button" data-add="1">Añadir a la bolsa <span>+</span></button>
+          </article>
+          <article class="product-card">
+            <button class="favorite" aria-pressed="false" aria-label="Guardar Bois de Minuit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" /></svg></button>
+            <span class="product-number">04</span>
+            <div class="product-art" aria-hidden="true"><div class="bottle bottle-round" style="--bottle: #342d2b">
+              <div class="bottle-cap"></div><div class="bottle-glass"><div class="bottle-label"><span>ODÓREM</span><small>PARFUM 4</small></div></div>
+            </div></div>
+            <div class="product-info"><div><p>Cedro · Vainilla</p><h3>Bois de Minuit</h3></div><strong>HNL 3,100</strong></div>
+            <button class="add-button" data-add="1">Añadir a la bolsa <span>+</span></button>
+          </article>
+        </div>
+      </section>
+
+      <section class="packs section" id="packs">
+        <div class="section-heading">
+          <div><p class="eyebrow">Elige tu ritual</p><h2>Más aroma,<br /><em>mejor valor.</em></h2></div>
+          <p>Compra para ti, comparte con alguien especial o convierte el perfume en un regalo inolvidable.</p>
+        </div>
+        <div class="pack-grid">
+          <article>
+            <span class="pack-kicker">Para descubrir</span>
+            <div class="mini-bottles"><i></i><i></i></div>
+            <h3>Un frasco</h3><p>Santal Obscur · 75 ml</p><strong>HNL 2,850</strong>
+            <button data-add="1">Elegir este pack <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg></button>
+          </article>
+          <article class="featured-pack">
+            <span class="best-seller">Más vendido · Ahorra 15%</span>
+            <div class="mini-bottles"><i></i><i></i></div>
+            <h3>Dúo Obscur</h3><p>2 frascos de 75 ml</p><div><s>HNL 5,700</s><strong>HNL 4,845</strong></div>
+            <button data-add="2">Elegir este pack <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg></button>
+          </article>
+          <article>
+            <span class="pack-kicker">Listo para regalar</span>
+            <div class="gift-box"><i></i></div>
+            <h3>Set de regalo</h3><p>Perfume, estuche y tarjeta</p><strong>HNL 3,250</strong>
+            <button data-add="1">Elegir este pack <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg></button>
+          </article>
+        </div>
+      </section>
+
+      <section class="story section" id="historia">
+        <div class="story-card story-quote">
+          <p class="eyebrow light">Nuestro manifiesto</p>
+          <blockquote>“El perfume no se mira.<br />Se <em>recuerda</em>.”</blockquote>
+          <p>Cada fragancia de nuestra colección ha sido elegida por su capacidad de contar una historia propia.</p>
+          <a href="#journal">Descubrir el proceso <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg></a>
+        </div>
+        <div class="story-card story-notes">
+          <div class="note-circle note-one"><span>Notas de salida</span><strong>Bergamota</strong></div>
+          <div class="note-circle note-two"><span>Notas de corazón</span><strong>Rosa oscura</strong></div>
+          <div class="note-circle note-three"><span>Notas de fondo</span><strong>Vetiver</strong></div>
+          <p>Un aroma se revela<br />en tres actos.</p>
+        </div>
+      </section>
+
+      <section class="services section">
+        <div><span>01</span><h3>Curaduría experta</h3><p>Solo fragancias originales de casas reconocidas.</p></div>
+        <div><span>02</span><h3>Asesoría personal</h3><p>Te ayudamos a encontrar un aroma que hable de ti.</p></div>
+        <div><span>03</span><h3>Entrega impecable</h3><p>Tu pedido protegido y entregado en todo Honduras.</p></div>
+      </section>
+
+      <section class="guarantee section">
+        <div class="guarantee-seal"><span>30</span><small>DÍAS</small></div>
+        <div><p class="eyebrow light">Compra sin riesgo</p><h2>Si no te gusta,<br /><em>te devolvemos tu dinero.</em></h2><p>Sabemos que elegir un perfume sin olerlo puede generar dudas. Pruébalo con calma: tienes 30 días para solicitar una devolución simple y gratuita.</p></div>
+      </section>
+
+      <section class="faq section">
+        <div><p class="eyebrow">Antes de elegir</p><h2>Preguntas<br /><em>frecuentes.</em></h2></div>
+        <div class="faq-list">
+          <details><summary>¿Los perfumes son originales?<span>+</span></summary><p>Sí. Trabajamos únicamente con distribuidores autorizados y cada producto cuenta con garantía de autenticidad.</p></details>
+          <details><summary>¿Cuánto dura Santal Obscur?<span>+</span></summary><p>Su concentración Eau de Parfum ofrece entre 8 y 10 horas de duración, según el tipo de piel y el clima.</p></details>
+          <details><summary>¿Cuándo llegará mi pedido?<span>+</span></summary><p>Las entregas nacionales toman entre 24 y 48 horas hábiles después de confirmar tu compra.</p></details>
+          <details><summary>¿Cómo solicito una devolución?<span>+</span></summary><p>Escríbenos durante los primeros 30 días. Te enviaremos una guía y coordinaremos la recolección sin costo.</p></details>
+        </div>
+      </section>
+
+      <section class="final-cta">
+        <img src="./odore-hero.png" alt="" />
+        <div><p class="eyebrow light">Tu nueva firma olfativa</p><h2>Deja una impresión<br /><em>imposible de olvidar.</em></h2><div class="final-offer"><s>HNL 3,350</s><strong>HNL 2,850</strong></div><button class="button" data-add="1">Comprar Santal Obscur <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg></button><small>Envío gratis · Pago seguro · Garantía de 30 días</small></div>
+      </section>
+
+      <section class="newsletter" id="journal">
+        <p class="eyebrow">Cartas de Odórem</p>
+        <h2>Historias que se llevan<br /><em>sobre la piel.</em></h2>
+        <p>Recibe novedades, guías olfativas y acceso anticipado a nuestras colecciones.</p>
+        <form id="newsletter-form">
+          <input type="email" placeholder="Tu correo electrónico" aria-label="Correo electrónico" required />
+          <button type="submit">Suscribirme <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg></button>
+        </form>
+        <div class="success" id="newsletter-status" role="status" hidden>Correo validado en esta demostración. No se ha enviado ni guardado.</div>
+      </section>
+
+      <footer>
+        <a class="brand footer-brand" href="#inicio">ODÓREM<span>PARFUMERIE</span></a>
+        <p>Perfumería de autor<br />Tegucigalpa, Honduras</p>
+        <div><a href="#coleccion">Contacto</a><a href="#coleccion">Aviso legal</a><a href="#coleccion">Envíos</a></div>
+        <div class="payment-row"><span>VISA</span><span>MC</span><span>AMEX</span><span>Pago seguro</span></div>
+        <small>© 2026 Odórem. Todos los derechos reservados.</small>
+      </footer>
+    </main>
+</body>
+</html>

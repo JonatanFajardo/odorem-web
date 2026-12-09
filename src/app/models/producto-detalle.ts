@@ -1,87 +1,90 @@
+// Respuesta de GET api/Productos/BuscarProducto/{id}.
+// Ojo: la API manda `idProducto` (no `id`) y algunos textos llegan con "\r\n" al final
+// (ej. nombreGenero: "Masculino\r\n"); el constructor los limpia.
 export interface IProductoDetalleDto {
-  id: number;
+  idProducto: number;
   linkDocumento: string;
-  nombreDocumento: string;
+  nombreDocumento: string | null;
   nombre: string;
-  description: string;
+  description: string | null;
   precioBruto: number | null;
   precioNeto: number | null;
+  precio: number | null;
   idMarca: number | null;
-  sexo: string;
+  marca: string | null;
+  /** 0 o null cuando no se conoce */
   anioLanzamiento: number | null;
   idGenero: number | null;
-  idTipoFragancia: number | null;
+  /** 'Masculino' | 'Femenino' (puede traer "\r\n") */
+  nombreGenero: string | null;
+  /** Familia olfativa, ej. 'Floral oriental' */
   idCategoria: number | null;
-  notasPrincipales: string;
-  marca: string;
-  precio: number | null;
-  nombreGenero: string;
-  categoria: string;
-  tipoFragancia: string;
+  categoria: string | null;
+  /** Concentración, ej. 'Eau de Parfum' */
+  idTipoFragancia: number | null;
+  tipoFragancia: string | null;
+  /** 2 a 4 notas separadas por coma, ej. 'Mandarina, Notas acuáticas, Notas verdes' */
+  notasPrincipales: string | null;
+
+  // Campos nuevos de la API: en versiones anteriores pueden no venir
+  /** 'M' | 'F' */
+  sexo?: string | null;
+  /** Calificación entera de 1 a 5 */
+  rating?: number | null;
+  /** Tamaño del frasco en ml */
+  mililitros?: number | null;
 }
 
 export class ProductoDetalleDto implements IProductoDetalleDto {
-  id: number;
+  idProducto: number;
   linkDocumento: string;
-  nombreDocumento: string;
+  nombreDocumento: string | null;
   nombre: string;
-  description: string;
+  description: string | null;
   precioBruto: number | null;
   precioNeto: number | null;
+  precio: number | null;
   idMarca: number | null;
-  sexo: string;
+  marca: string | null;
   anioLanzamiento: number | null;
   idGenero: number | null;
-  idTipoFragancia: number;
+  nombreGenero: string | null;
   idCategoria: number | null;
-  notasPrincipales: string;
-  marca: string;
-  precio: number | null;
-  nombreGenero: string;
-  categoria: string;
-  tipoFragancia: string;
+  categoria: string | null;
+  idTipoFragancia: number | null;
+  tipoFragancia: string | null;
+  notasPrincipales: string | null;
+  sexo?: string | null;
+  rating?: number | null;
+  mililitros?: number | null;
 
-  constructor(data?: ProductoDetalleDto) {
-    if (data != null) {
-      this.id = data.id;
-      this.linkDocumento = data.linkDocumento;
-      this.nombreDocumento = data.nombreDocumento;
-      this.nombre = data.nombre;
-      this.description = data.description;
-      this.precioBruto = data.precioBruto;
-      this.precioNeto = data.precioNeto;
-      this.idMarca = data.idMarca;
-      this.sexo = data.sexo;
-      this.anioLanzamiento = data.anioLanzamiento;
-      this.idGenero = data.idGenero;
-      this.idTipoFragancia = data.idTipoFragancia;
-      this.idCategoria = data.idCategoria;
-      this.notasPrincipales = data.notasPrincipales;
-      this.marca = data.marca;
-      this.precio = data.precio;
-      this.nombreGenero = data.nombreGenero;
-      this.categoria = data.categoria;
-      this.tipoFragancia = data.tipoFragancia;
-    } else {
-      this.id = 0;
-      this.linkDocumento = '';
-      this.nombreDocumento = '';
-      this.nombre = '';
-      this.description = '';
-      this.precioBruto = 0;
-      this.precioNeto = 0;
-      this.idMarca = 0;
-      this.sexo = '';
-      this.anioLanzamiento = 0;
-      this.idGenero = 0;
-      this.idTipoFragancia = 0;
-      this.idCategoria = 0;
-      this.notasPrincipales = '';
-      this.marca = '';
-      this.precio = 0;
-      this.nombreGenero = '';
-      this.categoria = '';
-      this.tipoFragancia = '';
-    }
+  constructor(data?: Partial<IProductoDetalleDto> | null) {
+    this.idProducto = data?.idProducto ?? 0;
+    this.linkDocumento = limpiar(data?.linkDocumento) ?? '';
+    this.nombreDocumento = limpiar(data?.nombreDocumento);
+    this.nombre = limpiar(data?.nombre) ?? '';
+    this.description = limpiar(data?.description);
+    this.precioBruto = data?.precioBruto ?? null;
+    this.precioNeto = data?.precioNeto ?? null;
+    this.precio = data?.precio ?? null;
+    this.idMarca = data?.idMarca ?? null;
+    this.marca = limpiar(data?.marca);
+    this.anioLanzamiento = data?.anioLanzamiento ?? null;
+    this.idGenero = data?.idGenero ?? null;
+    this.nombreGenero = limpiar(data?.nombreGenero);
+    this.idCategoria = data?.idCategoria ?? null;
+    this.categoria = limpiar(data?.categoria);
+    this.idTipoFragancia = data?.idTipoFragancia ?? null;
+    this.tipoFragancia = limpiar(data?.tipoFragancia);
+    this.notasPrincipales = limpiar(data?.notasPrincipales);
+    this.sexo = limpiar(data?.sexo);
+    this.rating = data?.rating ?? null;
+    this.mililitros = data?.mililitros ?? null;
   }
+}
+
+/** Quita espacios y saltos de línea; un texto vacío se vuelve null. */
+function limpiar(texto: string | null | undefined): string | null {
+  const t = (texto ?? '').trim();
+  return t ? t : null;
 }

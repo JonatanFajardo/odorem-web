@@ -1,0 +1,213 @@
+// Detalle de producto con el diseño de la home (mockup/index.css).
+// Colores y fuentes (--ink, --wine, --serif...) vienen de src/assets/css/custom-styles.scss.
+
+:host { display: block; }
+
+// Neutraliza los estilos de Bootstrap que el mockup no tiene
+h1, h2, p, dl, dd, ol, ul { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--wine); }
+button { border: 0; padding: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+
+$gutter: clamp(24px, 5vw, 80px);
+$gris: #4f5a54; // texto secundario con contraste AA sobre papel y sobre el beige de la pirámide
+
+h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.025em; }
+em { color: var(--wine); font-weight: 400; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.eyebrow {
+  margin: 0 0 20px;
+  font-size: 10px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+}
+
+.text-link { position: relative; font-size: 12px; }
+.text-link::after {
+  content: ""; position: absolute; left: 0; right: 100%; bottom: -5px;
+  border-bottom: 1px solid; transition: right .25s ease;
+}
+.text-link:hover::after { right: 0; }
+
+.button {
+  display: inline-flex; align-items: center; gap: 20px; min-height: 48px;
+  padding: 14px 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .09em;
+  transition: background-color .25s ease;
+}
+.button-dark { background: var(--ink); color: #fff; }
+.button-dark:hover { background: var(--wine); color: #fff; }
+
+// ---------- Migas ----------
+.migas {
+  padding: 28px $gutter 0;
+  ol { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0; font-size: 11px; color: $gris; }
+  li { display: flex; align-items: center; min-width: 0; }
+  li:not(:last-child)::after { content: "/"; margin: 0 10px; color: #a9b0ab; }
+  a { display: inline-block; padding: 6px 0; }
+  a:hover { color: var(--wine); }
+  [aria-current] { color: var(--ink); max-width: 38ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+// ---------- Ficha (imagen + información) ----------
+.ficha-layout {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(32px, 6vw, 100px); align-items: start;
+  padding: 28px $gutter 110px;
+}
+
+.galeria { position: sticky; top: 24px; }
+.galeria-imagen {
+  position: relative; width: 100%; aspect-ratio: 1 / 1.08; max-height: min(82vh, 780px); min-height: 340px;
+  display: grid; place-items: center; background: var(--cream); overflow: hidden;
+  img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    padding: clamp(24px, 5vw, 72px); object-fit: contain;
+    mix-blend-mode: multiply; // funde el fondo blanco de la foto con el crema
+  }
+  .art-fallback { display: none; }
+  .sin-imagen { display: none; }
+  .sin-imagen + .art-fallback {
+    display: block; max-width: 75%; text-align: center;
+    font-family: var(--serif); font-size: clamp(30px, 3.4vw, 48px); line-height: 1.05; color: #7a6a5e;
+  }
+}
+
+.ficha { padding-top: 8px; }
+.ficha-cabecera { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.ficha-titulo { min-width: 0; }
+.ficha-titulo h1 {
+  font-size: clamp(44px, 4.6vw, 72px); line-height: .95; overflow-wrap: break-word;
+}
+.ficha-sub { margin-top: 14px; font-family: var(--serif); font-size: 22px; line-height: 1.2; color: #526058; }
+
+// Hueco para app-acciones-producto (favorito / comparar)
+.ficha-acciones {
+  flex: none; display: flex; align-items: center; gap: 8px;
+  &:empty { display: none; }
+}
+
+.ficha-valoracion {
+  display: flex; align-items: center; gap: 10px; margin-top: 22px;
+  font-size: 12px; color: $gris;
+}
+
+.ficha-precio {
+  margin-top: 26px; font-family: var(--serif); font-size: clamp(30px, 2.8vw, 38px); line-height: 1;
+}
+.sin-precio { font-size: 24px; color: $gris; }
+
+// Hueco para app-comprar-producto (selector de tamaño + botón de añadir)
+.zona-compra {
+  display: grid; gap: 16px; margin-top: 28px;
+  &:empty { display: none; }
+}
+
+.garantias {
+  display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 28px;
+  font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: $gris;
+  li { display: flex; align-items: center; gap: 8px; }
+  svg { flex: none; color: var(--ink); }
+}
+
+.datos {
+  margin-top: 44px; border-top: 1px solid var(--ink);
+  > div {
+    display: grid; grid-template-columns: minmax(130px, 38%) 1fr; gap: 16px; align-items: baseline;
+    padding: 15px 0; border-bottom: 1px solid var(--line);
+  }
+  dt { font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: $gris; }
+  dd { font-size: 14px; }
+  dd a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+  dd a:hover { text-decoration-color: currentColor; }
+}
+
+.descripcion {
+  margin-top: 44px;
+  h2 { font-size: 30px; line-height: 1; margin-bottom: 18px; }
+  p { max-width: 62ch; color: #3c4741; font-size: 14px; line-height: 1.75; }
+  p + p { margin-top: 14px; }
+}
+
+// ---------- Pirámide olfativa ----------
+.seccion-notas {
+  display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
+  gap: clamp(40px, 7vw, 120px); align-items: center;
+  padding: 110px $gutter; background: #e9ded0;
+}
+.notas-intro {
+  h2 { font-size: clamp(44px, 5vw, 76px); line-height: .91; }
+  > p:last-child { margin-top: 28px; max-width: 400px; color: $gris; font-size: 13px; line-height: 1.7; }
+}
+
+// ---------- También te puede gustar ----------
+.seccion-similares { padding: 110px $gutter; }
+.seccion-cabecera {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 56px;
+  h2 { font-size: clamp(44px, 5vw, 76px); line-height: .91; }
+  .text-link { white-space: nowrap; margin-bottom: 8px; }
+}
+.similares-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+// Hueco para app-vistos-recientemente
+.vistos-recientemente {
+  padding: 0 $gutter 110px;
+  &:empty { display: none; }
+}
+
+// ---------- Estados: error y no encontrado ----------
+.estado {
+  padding: clamp(80px, 10vw, 140px) $gutter; border-bottom: 1px solid var(--line);
+  h1 { font-size: clamp(52px, 6.5vw, 100px); line-height: .91; }
+}
+.estado-texto { max-width: 440px; margin-top: 26px; color: $gris; font-family: var(--serif); font-size: 21px; line-height: 1.45; }
+.estado-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; margin-top: 34px; }
+
+// ---------- Cargando (skeleton) ----------
+.skel, .skeleton {
+  background: linear-gradient(100deg, var(--cream) 40%, #f9f5ee 50%, var(--cream) 60%) 0 0 / 300% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+@keyframes shimmer { to { background-position: -150% 0; } }
+.skel-migas { width: 220px; height: 14px; margin: 34px $gutter 0; }
+.skel-imagen { width: 100%; aspect-ratio: 1 / 1.08; max-height: min(82vh, 780px); min-height: 340px; }
+.skel-ficha { display: grid; gap: 14px; padding-top: 8px; }
+.skel-linea { height: 14px; }
+.skel-linea.corta { width: 30%; }
+.skel-titulo { height: 58px; width: 90%; }
+.skel-titulo.media { width: 60%; margin-bottom: 18px; }
+.skel-precio { height: 36px; width: 35%; margin: 10px 0; }
+.skel-bloque { height: 120px; margin-bottom: 18px; }
+.skeleton { min-height: 470px; }
+
+// ---------- Responsive ----------
+@media (max-width: 1100px) {
+  .similares-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .seccion-notas { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+  .ficha-layout { grid-template-columns: 1fr; padding: 20px 24px 80px; }
+  .galeria { position: static; }
+  .galeria-imagen, .skel-imagen { aspect-ratio: 1 / 1; max-height: 70vh; min-height: 300px; }
+  .migas { padding: 20px 24px 0; }
+  .skel-migas { margin: 26px 24px 0; }
+  .seccion-notas, .seccion-similares { padding: 80px 24px; }
+  .vistos-recientemente { padding: 0 24px 80px; }
+  .estado { padding: 80px 24px; }
+}
+
+@media (max-width: 600px) {
+  .migas [aria-current] { max-width: 22ch; }
+  .ficha-sub { font-size: 19px; }
+  .datos > div { grid-template-columns: 1fr; gap: 4px; }
+  .seccion-cabecera { flex-direction: column; align-items: flex-start; margin-bottom: 36px; }
+  .similares-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

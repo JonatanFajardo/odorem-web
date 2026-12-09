@@ -1,0 +1,55 @@
+# Odórem en Docker: Angular (web) + API .NET con base SQLite (un solo archivo, sin servidor de base de datos).
+#
+#   pwsh docker/db/copiar-base.ps1      -> (una vez) copia la base SQLite local a docker/db/DB_Odorem.db
+#   docker compose up -d                -> web (4201) + api (5175)
+#   docker compose up -d --build web    -> después de cambiar el diseño, recompila solo la web
+#
+# Puertos: 4200 lo usa DomusHub -> la web va en 4201.
+# Desde otros equipos de la red: http://<IP-de-esta-PC>:4201. La web pide la API en /api/ y nginx
+# la pasa al contenedor "api" por dentro, así que no depende de CORS ni del puerto 5175.
+# La base vive en el volumen "odorem-data" (no en OneDrive: la sincronización puede dañar un .db abierto).
+
+name: odorem
+
+services:
+  web:
+    build: .
+    container_name: odorem_web
+    ports:
+      - "4201:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  api:
+    build: ../Odorem.Api
+    container_name: odorem_api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development      # deja Swagger en http://localhost:5175/swagger
+      BaseDatos__Proveedor: Sqlite
+      ConnectionStrings__ODOREM_SQLITE: "Data Source=/data/DB_Odorem.db"
+    ports:
+      - "5175:5175"
+    volumes:
+      - odorem-data:/data
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  # Copia la base al volumen la primera vez (si ya existe, no la toca) y termina.
+  # Para reemplazar la base de Docker por una copia nueva: docker compose down -v && docker compose up -d
+  db-init:
+    image: busybox:1.36
+    container_name: odorem_db_init
+    volumes:
+      - ./docker/db:/semilla:ro
+      - odorem-data:/data
+    command:
+      - sh
+      - -c
+      - if [ -f /data/DB_Odorem.db ]; then echo "La base ya existe, no se toca."; else cp /semilla/DB_Odorem.db /data/DB_Odorem.db && echo "Base copiada."; fi
+    restart: "no"
+
+volumes:
+  odorem-data:

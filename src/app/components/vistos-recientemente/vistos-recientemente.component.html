@@ -1,0 +1,23 @@
+<section class="vistos" *ngIf="items.length" [attr.aria-labelledby]="tituloId">
+  <div class="vistos-header">
+    <div>
+      <p class="eyebrow">Tu historial</p>
+      <h2 [id]="tituloId">Vistos <em>recientemente</em></h2>
+    </div>
+    <button type="button" class="text-link" (click)="limpiar()">Borrar historial</button>
+  </div>
+
+  <ul class="vistos-lista">
+    <li *ngFor="let p of items; trackBy: porId">
+      <a class="mini" [routerLink]="['/productos-detalle', p.idProducto]">
+        <span class="mini-art">
+          <img [src]="p.linkDocumento" alt="" loading="lazy" (error)="onImagenError($event)" />
+          <span class="art-fallback" aria-hidden="true">{{ p.nombre }}</span>
+        </span>
+        <span class="mini-marca" *ngIf="p.marca">{{ p.marca }}</span>
+        <span class="mini-nombre">{{ p.nombre }}</span>
+        <span class="mini-precio" *ngIf="p.precio > 0">{{ p.precio | currency:'HNL ':'symbol':'1.0-2' }}</span>
+      </a>
+    </li>
+  </ul>
+</section>

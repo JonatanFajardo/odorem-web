@@ -1,576 +1,292 @@
-<div id="productos">
-  <!-- CARROUSEL -->
+<!-- Diseño tomado de mockup/index.html -->
 
-  <div
-    id="carouselExampleCaptions"
-    class="carousel slide"
-    data-bs-ride="carousel"
-  >
-    <div class="carousel-indicators">
-      <button
-        type="button"
-        data-bs-target="#carouselExampleCaptions"
-        data-bs-slide-to="0"
-        class="active"
-        aria-current="true"
-        aria-label="Slide 1"
-      ></button>
-      <button
-        type="button"
-        data-bs-target="#carouselExampleCaptions"
-        data-bs-slide-to="1"
-        aria-label="Slide 2"
-      ></button>
-      <button
-        type="button"
-        data-bs-target="#carouselExampleCaptions"
-        data-bs-slide-to="2"
-        aria-label="Slide 3"
-      ></button>
+<section class="hero" id="inicio">
+  <div class="hero-copy">
+    <p class="eyebrow">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c.5 5.5 2.5 7.5 8 8-5.5.5-7.5 2.5-8 8-.5-5.5-2.5-7.5-8-8 5.5-.5 7.5-2.5 8-8Z" /></svg>
+      El favorito de la colección
+    </p>
+    <h1>Santal<br /><em>Obscur.</em></h1>
+    <p class="hero-description">Sándalo cremoso, rosa oscura y ámbar. Una estela cálida que permanece contigo hasta la noche.</p>
+    <div class="hero-rating"><span aria-hidden="true">★★★★★</span><strong>4.9</strong><a routerLink="/" fragment="resenas">128 reseñas verificadas</a></div>
+    <div class="hero-price"><s>HNL 3,350</s><strong>HNL 2,850</strong><span>Ahorras 15%</span></div>
+    <div class="hero-actions">
+      <button type="button" class="button button-dark" (click)="comprarDestacado()">Comprar ahora
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+      </button>
+      <a class="text-link" routerLink="/" fragment="notas">Conocer sus notas</a>
     </div>
-    <div class="carousel-inner">
-      <div class="carousel-item active">
-        <img
-          class="img-fluid d-block w-100"
-          src="assets/images/slider/slider1.png"
-          alt="First slide"
-        />
-      </div>
-      <div class="carousel-item">
-        <img
-          class="img-fluid d-block w-100"
-          src="assets/images/slider/slider2.jpg"
-          alt="First slide"
-        />
-      </div>
+    <div class="hero-foot">
+      <div><strong aria-hidden="true">✓</strong><span>Pago seguro</span></div>
+      <div><strong aria-hidden="true">✓</strong><span>Producto original</span></div>
+      <div><strong aria-hidden="true">✓</strong><span>Garantía Odórem</span></div>
     </div>
-    <button
-      class="carousel-control-prev"
-      type="button"
-      data-bs-target="#carouselExampleCaptions"
-      data-bs-slide="prev"
-    >
-      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-      <span class="visually-hidden">Previous</span>
-    </button>
-    <button
-      class="carousel-control-next"
-      type="button"
-      data-bs-target="#carouselExampleCaptions"
-      data-bs-slide="next"
-    >
-      <span class="carousel-control-next-icon" aria-hidden="true"></span>
-      <span class="visually-hidden">Next</span>
-    </button>
+  </div>
+  <div class="hero-image">
+    <img src="assets/images/odore-hero.jpg" width="1024" height="1280" alt="Dos perfumes de autor sobre un pedestal de piedra" />
+    <div class="image-note"><span>01</span><p>Una selección íntima de aromas con carácter.</p></div>
+  </div>
+</section>
+
+<section class="marquee" aria-label="Valores de marca">
+  <div>
+    <ng-container *ngFor="let _ of marquee; let first = first">
+      <span class="marquee-group" [attr.aria-hidden]="first ? null : 'true'">PERFUMERÍA DE AUTOR <i>✦</i> AROMAS QUE TRASCIENDEN <i>✦</i> CURADURÍA EXCEPCIONAL <i>✦</i></span>
+    </ng-container>
+  </div>
+</section>
+
+<section class="quick-benefits" aria-label="Beneficios de compra">
+  <div><b>8h+</b><span>Duración en piel</span></div>
+  <div><b>100%</b><span>Original garantizado</span></div>
+  <div><b>24–48h</b><span>Envío nacional</span></div>
+  <div><b>30 días</b><span>Devolución gratis</span></div>
+</section>
+
+<section class="scent-pyramid section" id="notas">
+  <div class="pyramid-intro">
+    <p class="eyebrow">Pirámide olfativa</p>
+    <h2>Tres actos.<br /><em>Una impresión.</em></h2>
+    <p>Santal Obscur evoluciona contigo: luminoso al inicio, envolvente en el corazón y profundo al final.</p>
+  </div>
+  <div class="pyramid-steps">
+    <div><span>01 · Salida</span><strong>Bergamota</strong><small>Fresca y luminosa</small></div>
+    <div><span>02 · Corazón</span><strong>Rosa oscura</strong><small>Intensa y aterciopelada</small></div>
+    <div><span>03 · Fondo</span><strong>Sándalo</strong><small>Cálido y persistente</small></div>
+  </div>
+</section>
+
+<section class="reviews section" id="resenas">
+  <div class="reviews-heading">
+    <div><p class="eyebrow">Experiencias reales</p><h2>Lo dicen quienes<br /><em>ya lo llevan.</em></h2></div>
+    <div class="rating-summary"><strong>4.9</strong><span aria-hidden="true">★★★★★</span><small>Basado en 128 reseñas verificadas</small></div>
+  </div>
+  <div class="review-grid">
+    <article *ngFor="let resena of resenas">
+      <div class="review-photo" [ngClass]="resena.foto"><span>{{ resena.iniciales }}</span></div>
+      <div>
+        <span class="stars" aria-label="5 de 5 estrellas">★★★★★</span>
+        <blockquote>{{ resena.texto }}</blockquote>
+        <p><strong>{{ resena.nombre }}</strong> · Compra verificada</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="collection section" id="coleccion">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Selección de la casa</p>
+      <h2>Encuentra tu próxima<br /><em>firma olfativa.</em></h2>
+    </div>
+    <div class="section-heading-aside">
+      <p>Desde composiciones luminosas hasta acordes profundos. Historias para llevar sobre la piel.</p>
+      <a class="text-link" routerLink="/productos">Ver toda la colección</a>
+    </div>
   </div>
 
-  <!-- PRODUCTOS -->
-  <!-- HERO SECTION -->
-  <section class="hero-section py-5">
-    <div class="container">
-      <div class="row align-items-center min-vh-50">
-        <div class="col-lg-6">
-          <div class="hero-content">
-            <span class="hero-badge">✨ Nuevas Fragancias 2024</span>
-            <h1 class="hero-title">Descubre Tu <span class="text-gradient">Esencia Perfecta</span></h1>
-            <p class="hero-description">
-              Explora nuestra exclusiva colección de perfumes de las mejores marcas del mundo. 
-              Cada fragancia cuenta una historia única que se convierte en parte de ti.
-            </p>
-            <div class="hero-buttons">
-              <a routerLink="/productos" class="btn btn-primary btn-lg me-3">
-                <i class="fas fa-shopping-bag me-2"></i>Explorar Colección
-              </a>
-              <a href="#video-section" class="btn btn-outline-primary btn-lg">
-                <i class="fas fa-play me-2"></i>Ver Video
-              </a>
-            </div>
-            <div class="hero-stats mt-4">
-              <div class="row">
-                <div class="col-4 text-center">
-                  <h4 class="stat-number">500+</h4>
-                  <p class="stat-label">Fragancias</p>
-                </div>
-                <div class="col-4 text-center">
-                  <h4 class="stat-number">50+</h4>
-                  <p class="stat-label">Marcas</p>
-                </div>
-                <div class="col-4 text-center">
-                  <h4 class="stat-number">10k+</h4>
-                  <p class="stat-label">Clientes</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-6">
-          <div class="hero-image">
-            <img src="assets/images/2204_w018_n001_957b_p15_957.jpg" alt="Perfumes Hero" class="img-fluid rounded-4 shadow-lg">
-            <div class="floating-elements">
-              <div class="floating-card card-1">
-                <i class="fas fa-star text-warning"></i>
-                <span>Calidad Premium</span>
-              </div>
-              <div class="floating-card card-2">
-                <i class="fas fa-shipping-fast text-primary"></i>
-                <span>Envío Gratis</span>
-              </div>
-              <div class="floating-card card-3">
-                <i class="fas fa-award text-success"></i>
-                <span>Garantía 100%</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+  <div class="product-grid" *ngIf="cargandoProductos" aria-busy="true" aria-label="Cargando productos">
+    <!-- Misma estructura que una tarjeta real para que no se mueva la página al cargar -->
+    <div class="product-card skeleton" *ngFor="let _ of skeletons" aria-hidden="true">
+      <span class="product-number">&nbsp;</span>
+      <div class="product-art"></div>
+      <div class="product-info"><div><p>&nbsp;</p><h3>&nbsp;</h3></div></div>
+      <div class="add-button">&nbsp;</div>
     </div>
-  </section>
+  </div>
 
-  <!-- WHY CHOOSE US SECTION -->
-  <section class="why-choose-us py-5">
-    <div class="container">
-      <div class="text-center mb-5">
-        <span class="section-badge">¿Por qué Odorem?</span>
-        <h2 class="section-title">La Mejor Experiencia en Fragancias</h2>
-        <p class="section-description">Descubre las razones por las que miles de clientes confían en nosotros</p>
-      </div>
-      <div class="row g-4">
-        <div class="col-md-6 col-lg-3">
-          <div class="feature-card text-center h-100">
-            <div class="feature-icon">
-              <i class="fas fa-gem"></i>
-            </div>
-            <h4>Calidad Premium</h4>
-            <p>Solo trabajamos con las mejores marcas y fragancias 100% originales</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="feature-card text-center h-100">
-            <div class="feature-icon">
-              <i class="fas fa-shipping-fast"></i>
-            </div>
-            <h4>Envío Express</h4>
-            <p>Entrega rápida y segura en todo el país con seguimiento en tiempo real</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="feature-card text-center h-100">
-            <div class="feature-icon">
-              <i class="fas fa-user-friends"></i>
-            </div>
-            <h4>Asesoría Personal</h4>
-            <p>Nuestros expertos te ayudan a encontrar la fragancia perfecta para ti</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="feature-card text-center h-100">
-            <div class="feature-icon">
-              <i class="fas fa-undo"></i>
-            </div>
-            <h4>Garantía Total</h4>
-            <p>30 días de garantía de satisfacción o te devolvemos tu dinero</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <div class="collection-error" *ngIf="!cargandoProductos && (errorProductos || productosColeccion.length === 0)" role="status">
+    <p>No pudimos cargar la colección en este momento.</p>
+    <button type="button" class="text-link" (click)="ObtenerProductosSimilares()">Intentar de nuevo</button>
+    <a class="text-link" routerLink="/productos">Ir al catálogo</a>
+  </div>
 
-  <!-- PRODUCTOS SECTION -->
-  <section class="products-section py-5">
-    <div class="container">
-      <div class="text-center mb-5">
-        <span class="section-badge">Nuestra Colección</span>
-        <h2 class="section-title">Productos Destacados</h2>
-        <p class="section-description">Descubre las fragancias más populares de nuestra colección</p>
+  <div class="product-grid" *ngIf="!cargandoProductos && productosColeccion.length > 0">
+    <article class="product-card" *ngFor="let producto of productosColeccion; let i = index">
+      <span class="product-number">{{ (i + 1) | number:'2.0-0' }}</span>
+      <a class="product-art" [routerLink]="['/productos-detalle', producto.idProducto]" tabindex="-1" aria-hidden="true">
+        <img [src]="producto.linkDocumento" [alt]="producto.nombre" loading="lazy" (error)="onImagenError($event)" />
+        <span class="art-fallback">{{ producto.nombre }}</span>
+      </a>
+      <div class="product-info">
+        <div>
+          <p>{{ producto.marca || producto.categoria }}</p>
+          <h3><a [routerLink]="['/productos-detalle', producto.idProducto]">{{ producto.nombre }}</a></h3>
+        </div>
+        <strong>{{ producto.precio | currency:'HNL ':'symbol':'1.0-2' }}</strong>
       </div>
+      <button type="button" class="add-button" (click)="agregarAlCarrito(producto)"
+        [attr.aria-label]="'Añadir ' + producto.nombre + ' a la bolsa'">
+        <ng-container *ngIf="!agregados.has(producto.idProducto); else agregado">Añadir a la bolsa <span aria-hidden="true">+</span></ng-container>
+        <ng-template #agregado>Añadido a la bolsa <span aria-hidden="true">✓</span></ng-template>
+      </button>
+    </article>
+  </div>
+</section>
 
-      <div class="px-3">
-        <div class="d-flex justify-content-end mb-4">
-          <a routerLink="productos" class="text-decoration-none text-end view-more-link">
-            <h4>
-              Ver más Productos <i class="fa fa-arrow-right" aria-hidden="true"></i>
-            </h4>
-          </a>
-        </div>
-        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
-          <div
-            class="col"
-            *ngFor="let producto of ProductosSimilares; let i = index"
-          >
-            <app-product-card-v2 [producto]="producto"></app-product-card-v2>
-          </div>
-        </div>
-      </div>
+<!-- Test olfativo: invita a /test-olfativo (src/app/pages/test-olfativo) -->
+<section class="quiz-cta section" aria-labelledby="quiz-cta-titulo">
+  <div class="quiz-copy">
+    <p class="eyebrow light">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c.5 5.5 2.5 7.5 8 8-5.5.5-7.5 2.5-8 8-.5-5.5-2.5-7.5-8-8 5.5-.5 7.5-2.5 8-8Z" /></svg>
+      Test olfativo · 1 minuto
+    </p>
+    <h2 id="quiz-cta-titulo">¿No sabes cuál<br /><em>elegir?</em></h2>
+    <p class="quiz-texto">Responde seis preguntas sobre tus momentos, el ambiente que te atrae y las notas que te gustan. Te recomendamos las fragancias de la colección que mejor van contigo, y te contamos por qué.</p>
+    <ol class="quiz-pasos" aria-label="Las seis preguntas">
+      <li><span>01</span>Para quién</li>
+      <li><span>02</span>Momento</li>
+      <li><span>03</span>Ambiente</li>
+      <li><span>04</span>Notas</li>
+      <li><span>05</span>Intensidad</li>
+      <li><span>06</span>Presupuesto</li>
+    </ol>
+    <a class="button button-light" routerLink="/test-olfativo">Hacer el test
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+    </a>
+  </div>
+  <div class="quiz-arte" aria-hidden="true">
+    <div class="quiz-burbuja quiz-fresco"><span>Fresco</span></div>
+    <div class="quiz-burbuja quiz-floral"><span>Floral</span></div>
+    <div class="quiz-burbuja quiz-calido"><span>Amaderado</span></div>
+    <div class="quiz-tarjeta">
+      <small>Tu perfil es</small>
+      <strong>cálido y dulce.</strong>
+      <ul><li>Familia oriental</li><li>Tiene vainilla</li><li>Eau de Parfum</li></ul>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- BRANDS SECTION -->
-  <section class="brands-section py-5">
-    <div class="container">
-      <div class="text-center mb-5">
-        <span class="section-badge">Marcas Exclusivas</span>
-        <h2 class="section-title">Las Mejores Marcas del Mundo</h2>
-        <p class="section-description">Trabajamos con las marcas más prestigiosas de la industria</p>
-      </div>
-      <div class="brands-carousel">
-        <div class="row align-items-center">
-          <div class="col-6 col-md-3 col-lg-2 mb-4">
-            <div class="brand-item">
-              <img src="assets/images/brands/chanel.png" alt="Chanel" class="img-fluid">
-            </div>
-          </div>
-          <div class="col-6 col-md-3 col-lg-2 mb-4">
-            <div class="brand-item">
-              <img src="assets/images/brands/dior.png" alt="Dior" class="img-fluid">
-            </div>
-          </div>
-          <div class="col-6 col-md-3 col-lg-2 mb-4">
-            <div class="brand-item">
-              <img src="assets/images/brands/versace.png" alt="Versace" class="img-fluid">
-            </div>
-          </div>
-          <div class="col-6 col-md-3 col-lg-2 mb-4">
-            <div class="brand-item">
-              <img src="assets/images/brands/armani.png" alt="Armani" class="img-fluid">
-            </div>
-          </div>
-          <div class="col-6 col-md-3 col-lg-2 mb-4">
-            <div class="brand-item">
-              <img src="assets/images/brands/calvin-klein.png" alt="Calvin Klein" class="img-fluid">
-            </div>
-          </div>
-          <div class="col-6 col-md-3 col-lg-2 mb-4">
-            <div class="brand-item">
-              <img src="assets/images/brands/dolce-gabbana.png" alt="Dolce & Gabbana" class="img-fluid">
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<!-- Packs con productos reales (ids en idsPacks de home.component.ts). Si ninguno carga, la sección no se muestra. -->
+<section class="packs section" id="packs" *ngIf="packsCargando || packDestacado || packRegalo">
+  <div class="section-heading">
+    <div><p class="eyebrow">Elige tu ritual</p><h2>Más aroma,<br /><em>para cada ocasión.</em></h2></div>
+    <p>Compra para ti, comparte con alguien especial o convierte el perfume en un regalo inolvidable.</p>
+  </div>
 
-  <!-- VIDEO SECTION -->
-  <section id="video-section" class="video-section py-5">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-6">
-          <div class="video-content">
-            <span class="section-badge">Nuestro Proceso</span>
-            <h2 class="section-title">El Arte de la Perfumería</h2>
-            <p class="section-description">
-              Descubre cómo seleccionamos cada fragancia y el cuidado que ponemos 
-              en cada detalle para brindarte la mejor experiencia olfativa.
-            </p>
-            <ul class="feature-list">
-              <li><i class="fas fa-check text-primary me-2"></i>Selección rigurosa de fragancias originales</li>
-              <li><i class="fas fa-check text-primary me-2"></i>Almacenamiento en condiciones óptimas</li>
-              <li><i class="fas fa-check text-primary me-2"></i>Empaque seguro y elegante</li>
-              <li><i class="fas fa-check text-primary me-2"></i>Entrega rápida y confiable</li>
-            </ul>
-            <a routerLink="/productos" class="btn btn-primary btn-lg mt-3">
-              <i class="fas fa-shopping-bag me-2"></i>Comprar Ahora
-            </a>
-          </div>
-        </div>
-        <div class="col-lg-6">
-          <div class="video-wrapper">
-            <iframe
-              width="100%"
-              height="350"
-              src="https://www.youtube.com/embed/H9hYpfN8HiM?si=-8S6wdqMJh7dTy2P"
-              title="YouTube video player"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-              class="rounded-4 shadow-lg"
-            ></iframe>
-            <div class="video-overlay">
-              <div class="play-button">
-                <i class="fas fa-play"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <div class="pack-grid" *ngIf="packsCargando" aria-busy="true" aria-label="Cargando packs">
+    <article class="skeleton" *ngFor="let _ of [1, 2, 3]" aria-hidden="true"></article>
+  </div>
 
-  <!-- TESTIMONIALS SECTION -->
-  <section class="testimonials-section py-5">
-    <div class="container">
-      <div class="text-center mb-5">
-        <span class="section-badge">Testimonios</span>
-        <h2 class="section-title">Lo Que Dicen Nuestros Clientes</h2>
-        <p class="section-description">Miles de clientes satisfechos avalan nuestra calidad y servicio</p>
-      </div>
-      <div class="row g-4">
-        <div class="col-md-6 col-lg-4">
-          <div class="testimonial-card">
-            <div class="stars mb-3">
-              <i class="fas fa-star text-warning"></i>
-              <i class="fas fa-star text-warning"></i>
-              <i class="fas fa-star text-warning"></i>
-              <i class="fas fa-star text-warning"></i>
-              <i class="fas fa-star text-warning"></i>
-            </div>
-            <p class="testimonial-text">
-              "Increíble variedad y calidad. Mi fragancia favorita siempre está disponible 
-              y llega súper rápido. Definitivamente mi tienda de confianza."
-            </p>
-            <div class="testimonial-author">
-              <img src="assets/images/testimonials/user1.jpg" alt="María González" class="author-image">
-              <div class="author-info">
-                <h5>María González</h5>
-                <span>Cliente desde 2022</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="testimonial-card">
-            <div class="stars mb-3">
-              <i class="fas fa-star text-warning"></i>
-              <i class="fas fa-star text-warning"></i>
-              <i class="fas fa-star text-warning"></i>
-              <i class="fas fa-star text-warning"></i>
-              <i class="fas fa-star text-warning"></i>
-            </div>
-            <p class="testimonial-text">
-              "El servicio al cliente es excepcional. Me ayudaron a encontrar el perfume 
-              perfecto para mi esposa. Llegó justo a tiempo para nuestro aniversario."
-            </p>
-            <div class="testimonial-author">
-              <img src="assets/images/testimonials/user2.jpg" alt="Carlos Rodríguez" class="author-image">
-              <div class="author-info">
-                <h5>Carlos Rodríguez</h5>
-                <span>Cliente desde 2021</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="testimonial-card">
-            <div class="stars mb-3">
-              <i class="fas fa-star text-warning"></i>
-              <i class="fas fa-star text-warning"></i>
-              <i class="fas fa-star text-warning"></i>
-              <i class="fas fa-star text-warning"></i>
-              <i class="fas fa-star text-warning"></i>
-            </div>
-            <p class="testimonial-text">
-              "Precios competitivos y productos 100% originales. He probado otros sitios 
-              pero ninguno se compara con la confiabilidad de Odorem."
-            </p>
-            <div class="testimonial-author">
-              <img src="assets/images/testimonials/user3.jpg" alt="Ana Martínez" class="author-image">
-              <div class="author-info">
-                <h5>Ana Martínez</h5>
-                <span>Cliente desde 2020</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <div class="pack-grid" *ngIf="!packsCargando">
+    <article *ngIf="packDestacado as p">
+      <span class="pack-kicker">Para descubrir</span>
+      <a class="pack-art" [routerLink]="['/productos-detalle', p.idProducto]" tabindex="-1" aria-hidden="true">
+        <img [src]="p.linkDocumento" alt="" loading="lazy" (error)="onImagenError($event)" />
+      </a>
+      <h3>Un frasco</h3>
+      <p><a [routerLink]="['/productos-detalle', p.idProducto]">{{ p.nombre }}</a></p>
+      <strong>{{ p.precio | currency:'HNL ':'symbol':'1.0-2' }}</strong>
+      <button type="button" (click)="agregarPack(p, 1, 'pack-uno')" [attr.aria-label]="'Añadir 1 ' + p.nombre + ' a la bolsa'">
+        <ng-container *ngIf="!agregados.has('pack-uno'); else packAgregado">Añadir a la bolsa <span aria-hidden="true">+</span></ng-container>
+      </button>
+    </article>
 
-  <!-- SPECIAL OFFERS SECTION -->
-  <section class="special-offers py-5">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-6">
-          <div class="offer-image">
-            <img src="assets/images/TX6FMB5RGFC4VKII5DDTNHHA2E.jpg" alt="Oferta Especial" class="img-fluid rounded-4">
-            <div class="offer-badge">
-              <span class="discount">-30%</span>
-              <small>Descuento</small>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-6">
-          <div class="offer-content">
-            <span class="section-badge text-danger">🔥 Oferta Limitada</span>
-            <h2 class="section-title">Grandes Descuentos en Fragancias Premium</h2>
-            <p class="section-description">
-              Aprovecha nuestra promoción especial con hasta 30% de descuento en 
-              una selección exclusiva de las mejores fragancias internacionales.
-            </p>
-            <div class="offer-features">
-              <div class="feature-item">
-                <i class="fas fa-gift text-primary me-3"></i>
-                <span>Regalo sorpresa en compras mayores a $100</span>
-              </div>
-              <div class="feature-item">
-                <i class="fas fa-truck text-primary me-3"></i>
-                <span>Envío gratis en toda la promoción</span>
-              </div>
-              <div class="feature-item">
-                <i class="fas fa-tags text-primary me-3"></i>
-                <span>Acumula puntos para futuras compras</span>
-              </div>
-            </div>
-            <div class="countdown-timer mt-4">
-              <h5>⏰ Promoción termina en:</h5>
-              <div class="timer-display">
-                <div class="time-unit">
-                  <span class="number">05</span>
-                  <small>Días</small>
-                </div>
-                <div class="time-unit">
-                  <span class="number">12</span>
-                  <small>Horas</small>
-                </div>
-                <div class="time-unit">
-                  <span class="number">30</span>
-                  <small>Min</small>
-                </div>
-              </div>
-            </div>
-            <a routerLink="/productos" class="btn btn-danger btn-lg mt-4">
-              <i class="fas fa-fire me-2"></i>Ver Ofertas Ahora
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- STATS SECTION -->
-  <section class="stats-section py-5">
-    <div class="container">
-      <div class="text-center mb-5">
-        <span class="section-badge">Nuestros Números</span>
-        <h2 class="section-title">Confían en Nosotros</h2>
-        <p class="section-description">Cifras que demuestran nuestro compromiso con la excelencia</p>
-      </div>
-      <div class="row g-4">
-        <div class="col-md-6 col-lg-3">
-          <div class="stat-card text-center">
-            <div class="stat-icon">
-              <i class="fas fa-users"></i>
-            </div>
-            <h3 class="stat-number">15,000+</h3>
-            <p class="stat-label">Clientes Satisfechos</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="stat-card text-center">
-            <div class="stat-icon">
-              <i class="fas fa-box"></i>
-            </div>
-            <h3 class="stat-number">50,000+</h3>
-            <p class="stat-label">Productos Vendidos</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="stat-card text-center">
-            <div class="stat-icon">
-              <i class="fas fa-globe"></i>
-            </div>
-            <h3 class="stat-number">100+</h3>
-            <p class="stat-label">Ciudades Atendidas</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="stat-card text-center">
-            <div class="stat-icon">
-              <i class="fas fa-star"></i>
-            </div>
-            <h3 class="stat-number">4.9</h3>
-            <p class="stat-label">Calificación Promedio</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    <article class="featured-pack" *ngIf="packDestacado as p">
+      <span class="best-seller">Para compartir · 2 frascos</span>
+      <a class="pack-art pack-art-duo" [routerLink]="['/productos-detalle', p.idProducto]" tabindex="-1" aria-hidden="true">
+        <img [src]="p.linkDocumento" alt="" loading="lazy" (error)="onImagenError($event)" />
+        <img [src]="p.linkDocumento" alt="" loading="lazy" (error)="onImagenError($event)" />
+      </a>
+      <h3>Dúo</h3>
+      <p>2 × <a [routerLink]="['/productos-detalle', p.idProducto]">{{ p.nombre }}</a></p>
+      <strong>{{ p.precio * 2 | currency:'HNL ':'symbol':'1.0-2' }}</strong>
+      <button type="button" (click)="agregarPack(p, 2, 'pack-duo')" [attr.aria-label]="'Añadir 2 ' + p.nombre + ' a la bolsa'">
+        <ng-container *ngIf="!agregados.has('pack-duo'); else packAgregado">Añadir 2 a la bolsa <span aria-hidden="true">+</span></ng-container>
+      </button>
+    </article>
 
-  <!-- CTA SECTION -->
-  <section id="scentury" class="cta-section">
-    <div class="image-cover text-white text-center">
-      <div class="cta-content">
-        <span class="cta-badge">✨ Experiencia Premium</span>
-        <h2 class="cta-title">Máxima Concentración de Fragancia</h2>
-        <p class="cta-description text-white">
-          Descubre la diferencia de las fragancias de alta concentración. 
-          Cada gota es una experiencia sensorial única que perdura todo el día.
-        </p>
-        <div class="cta-features">
-          <div class="feature-item">
-            <i class="fas fa-leaf me-2"></i>
-            <span>Ingredientes Naturales</span>
-          </div>
-          <div class="feature-item">
-            <i class="fas fa-clock me-2"></i>
-            <span>Duración de 12+ Horas</span>
-          </div>
-          <div class="feature-item">
-            <i class="fas fa-certificate me-2"></i>
-            <span>Certificación Internacional</span>
-          </div>
-        </div>
-        <a routerLink="/productos" class="btn btn-light btn-lg mt-4">
-          <i class="fas fa-shopping-bag me-2"></i>Comprar Ahora
-        </a>
-      </div>
-    </div>
-  </section>
+    <article *ngIf="packRegalo as r">
+      <span class="pack-kicker">Para regalar</span>
+      <a class="pack-art" [routerLink]="['/productos-detalle', r.idProducto]" tabindex="-1" aria-hidden="true">
+        <img [src]="r.linkDocumento" alt="" loading="lazy" (error)="onImagenError($event)" />
+      </a>
+      <h3>Idea de regalo</h3>
+      <p><a [routerLink]="['/productos-detalle', r.idProducto]">{{ r.nombre }}</a></p>
+      <strong>{{ r.precio | currency:'HNL ':'symbol':'1.0-2' }}</strong>
+      <button type="button" (click)="agregarPack(r, 1, 'pack-regalo')" [attr.aria-label]="'Añadir 1 ' + r.nombre + ' a la bolsa'">
+        <ng-container *ngIf="!agregados.has('pack-regalo'); else packAgregado">Añadir a la bolsa <span aria-hidden="true">+</span></ng-container>
+      </button>
+    </article>
 
-  <!-- NEWSLETTER SECTION -->
-  <section class="newsletter-section py-5">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-lg-8 text-center">
-          <div class="newsletter-content">
-            <div class="newsletter-icon mb-4">
-              <i class="fas fa-envelope"></i>
-            </div>
-            <h2 class="newsletter-title">Mantente al Día con las Últimas Tendencias</h2>
-            <p class="newsletter-description">
-              Suscríbete a nuestro newsletter y recibe ofertas exclusivas, novedades 
-              de productos y consejos de expertos en perfumería.
-            </p>
-            <div class="newsletter-form mt-4">
-              <div class="input-group">
-                <input 
-                  type="email" 
-                  class="form-control form-control-lg" 
-                  placeholder="Ingresa tu email"
-                  aria-label="Email"
-                >
-                <button class="btn btn-primary btn-lg" type="button">
-                  <i class="fas fa-paper-plane me-2"></i>Suscribirse
-                </button>
-              </div>
-            </div>
-            <div class="newsletter-benefits mt-4">
-              <div class="row">
-                <div class="col-md-4">
-                  <div class="benefit-item">
-                    <i class="fas fa-gift text-primary"></i>
-                    <span>Ofertas Exclusivas</span>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="benefit-item">
-                    <i class="fas fa-bell text-primary"></i>
-                    <span>Nuevos Productos</span>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="benefit-item">
-                    <i class="fas fa-user-graduate text-primary"></i>
-                    <span>Tips de Expertos</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <p class="newsletter-disclaimer mt-3">
-              <small class="text-muted">
-                No enviamos spam. Puedes darte de baja en cualquier momento.
-              </small>
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
+    <ng-template #packAgregado>Añadido a la bolsa <span aria-hidden="true">✓</span></ng-template>
+  </div>
+</section>
+
+<section class="story section" id="historia">
+  <div class="story-card story-quote">
+    <p class="eyebrow light">Nuestro manifiesto</p>
+    <blockquote>“El perfume no se mira.<br />Se <em>recuerda</em>.”</blockquote>
+    <p>Cada fragancia de nuestra colección ha sido elegida por su capacidad de contar una historia propia.</p>
+    <a routerLink="/noticias">Descubrir el proceso
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+    </a>
+  </div>
+  <div class="story-card story-notes">
+    <div class="note-circle note-one"><span>Notas de salida</span><strong>Bergamota</strong></div>
+    <div class="note-circle note-two"><span>Notas de corazón</span><strong>Rosa oscura</strong></div>
+    <div class="note-circle note-three"><span>Notas de fondo</span><strong>Vetiver</strong></div>
+    <p>Un aroma se revela<br />en tres actos.</p>
+  </div>
+</section>
+
+<section class="services section">
+  <div><span>01</span><h3>Curaduría experta</h3><p>Solo fragancias originales de casas reconocidas.</p></div>
+  <div><span>02</span><h3>Asesoría personal</h3><p>Te ayudamos a encontrar un aroma que hable de ti.</p></div>
+  <div><span>03</span><h3>Entrega impecable</h3><p>Tu pedido protegido y entregado en todo Honduras.</p></div>
+</section>
+
+<section class="guarantee section">
+  <div class="guarantee-seal" aria-hidden="true"><span>30</span><small>DÍAS</small></div>
+  <div>
+    <p class="eyebrow light">Compra sin riesgo</p>
+    <h2>Si no te gusta,<br /><em>te devolvemos tu dinero.</em></h2>
+    <p>Sabemos que elegir un perfume sin olerlo puede generar dudas. Pruébalo con calma: tienes 30 días para solicitar una devolución simple y gratuita.</p>
+  </div>
+</section>
+
+<section class="faq section" id="preguntas">
+  <div>
+    <p class="eyebrow">Antes de elegir</p>
+    <h2>Preguntas<br /><em>frecuentes.</em></h2>
+    <a class="text-link faq-more" routerLink="/faq">Ver todas las preguntas</a>
+  </div>
+  <div class="faq-list">
+    <details *ngFor="let faq of faqs">
+      <summary>{{ faq.pregunta }}<span aria-hidden="true">+</span></summary>
+      <p>{{ faq.respuesta }}</p>
+    </details>
+  </div>
+</section>
+
+<section class="final-cta">
+  <img src="assets/images/odore-hero.jpg" width="1024" height="1280" alt="" loading="lazy" />
+  <div>
+    <p class="eyebrow light">Tu nueva firma olfativa</p>
+    <h2>Deja una impresión<br /><em>imposible de olvidar.</em></h2>
+    <div class="final-offer"><s>HNL 3,350</s><strong>HNL 2,850</strong></div>
+    <button type="button" class="button" (click)="comprarDestacado()">Comprar Santal Obscur
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+    </button>
+    <small>Envío gratis · Pago seguro · Garantía de 30 días</small>
+  </div>
+</section>
+
+<section class="newsletter" id="journal">
+  <p class="eyebrow">Cartas de Odórem</p>
+  <h2>Historias que se llevan<br /><em>sobre la piel.</em></h2>
+  <p>Recibe novedades, guías olfativas y acceso anticipado a nuestras colecciones.</p>
+  <ng-container *ngIf="!newsletterEnviado">
+    <form #newsletterForm="ngForm" (ngSubmit)="suscribirNewsletter(newsletterForm)" novalidate>
+      <input type="email" name="email" [(ngModel)]="emailNewsletter" placeholder="Tu correo electrónico"
+        aria-label="Correo electrónico" required email />
+      <button type="submit">Suscribirme
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+      </button>
+    </form>
+    <p class="form-error" *ngIf="newsletterForm.submitted && newsletterForm.invalid" role="alert">
+      Escribe un correo electrónico válido.
+    </p>
+  </ng-container>
+  <div class="success" *ngIf="newsletterEnviado" role="status">Correo validado en esta demostración. No se ha enviado ni guardado.</div>
+</section>

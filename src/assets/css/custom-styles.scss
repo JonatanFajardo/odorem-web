@@ -1,4 +1,14 @@
+// Tema global de Odórem.
+// IMPORTANTE: este archivo se importa ANTES de Bootstrap (ver src/styles.scss),
+// así que lo que deba ganarle a Bootstrap se define con sus variables `$...`.
+// Las reglas sueltas de abajo solo aplican donde Bootstrap no declara lo mismo.
 
+// Paleta Odórem (mockup/index.css)
+$od-ink:    #18251f;
+$od-forest: #19382d;
+$od-wine:   #811f3b;
+$od-cream:  #f4efe5;
+$od-paper:  #fbf8f1;
 
 $blue:    #a87c36;
 $indigo:  #6610f2;
@@ -23,14 +33,14 @@ $gray-800: #343a40;
 $gray-900: #212529;
 $black:    #000;
 
-$primary:       $green;
+$primary:       $od-forest;
 $secondary:     $gray-600;
 $success:       $green;
 $info:          $cyan;
 $warning:       $yellow;
 $danger:        $red;
 $light:         $gray-100;
-$dark:          $gray-900;
+$dark:          $od-ink;
 
 
 $theme-colors: (
@@ -43,71 +53,55 @@ $theme-colors: (
   "light":      $light,
   "dark":       $dark
 );
- 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+// Tipografía y colores base (las fuentes se cargan en src/index.html)
+$font-family-sans-serif: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$headings-font-family:   "Instrument Serif", Georgia, serif;
+$headings-font-weight:   400;
+$body-bg:                $od-paper;
+$body-color:             $od-ink;
+$link-color:             $od-forest;
+$link-hover-color:       $od-wine;
+$link-decoration:        none;
+
+// Botones y campos rectos, como en el mockup
+$btn-font-weight:        600;
+$btn-border-radius:      0;
+$btn-border-radius-sm:   0;
+$btn-border-radius-lg:   0;
+$input-border-radius:    0;
+$input-border-radius-sm: 0;
+$input-border-radius-lg: 0;
+
+:root {
+  --ink: #{$od-ink};
+  --forest: #{$od-forest};
+  --wine: #{$od-wine};
+  --cream: #{$od-cream};
+  --paper: #{$od-paper};
+  --line: rgba(24, 37, 31, 0.16);
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "DM Sans", system-ui, sans-serif;
+}
 
 body {
-  font-family: 'Montserrat', sans-serif;
-  background-color: #fafafa;
-  color: #2c2c2c;
-  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  outline: 2px solid #a54c67;
+  outline-offset: 3px;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Playfair Display', serif;
-  font-weight: 600;
-  color: #2c2c2c;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.01em;
 }
 
-h1 {
-  font-size: 3.5rem;
-  font-weight: 700;
-  margin-bottom: 1.5rem;
-}
-
-h2 {
-  font-size: 2.8rem;
-  margin-bottom: 1.2rem;
-}
-
-h3 {
-  font-size: 2.2rem;
-  margin-bottom: 1rem;
-}
-
-p {
-  font-family: 'Montserrat', sans-serif;
-  line-height: 1.7;
-  font-weight: 400;
-  color: #666;
-  margin-bottom: 1.2rem;
-}
-
-// Modern button styles
+// Botones: mayúsculas y espaciado del mockup
 .btn {
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 500;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  border-radius: 30px;
-  padding: 12px 30px;
-  transition: all 0.3s ease;
-  border: 2px solid transparent;
-  
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-  }
-}
-
-.btn-primary {
-  background: linear-gradient(135deg, #015958 0%, #20c997 100%);
-  border: none;
-  
-  &:hover {
-    background: linear-gradient(135deg, #014544 0%, #1ba085 100%);
-  }
 }
 
 // Card improvements
@@ -117,7 +111,7 @@ p {
   overflow: hidden;
   transition: all 0.3s ease;
   background: #fff;
-  
+
   &:hover {
     transform: translateY(-5px);
     box-shadow: 0 15px 35px rgba(0,0,0,0.1);
@@ -126,7 +120,7 @@ p {
 
 .card-img-top {
   transition: all 0.3s ease;
-  
+
   &:hover {
     transform: scale(1.05);
   }
@@ -139,14 +133,7 @@ p {
 
 // Link styles
 a {
-  color: #015958;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  
-  &:hover {
-    color: #20c997;
-    text-decoration: none;
-  }
+  transition: color 0.25s ease;
 }
 
 // Section spacing
@@ -156,15 +143,13 @@ a {
 
 // Modern input styles
 .form-control {
-  border-radius: 10px;
-  border: 2px solid #e9ecef;
+  border: 1px solid var(--line);
   padding: 12px 18px;
-  font-family: 'Montserrat', sans-serif;
-  transition: all 0.3s ease;
-  
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+
   &:focus {
-    border-color: #015958;
-    box-shadow: 0 0 0 0.2rem rgba(1, 89, 88, 0.25);
+    border-color: var(--forest);
+    box-shadow: 0 0 0 0.2rem rgba(25, 56, 45, 0.18);
   }
 }
 
@@ -197,10 +182,10 @@ a {
 
 // Modern pricing
 .price {
-  font-family: 'Playfair Display', serif;
-  font-weight: 600;
+  font-family: var(--serif);
+  font-weight: 400;
   font-size: 1.4rem;
-  color: #015958;
+  color: var(--ink);
 }
 
 // Animations
@@ -217,24 +202,4 @@ a {
 
 .fade-in-up {
   animation: fadeInUp 0.6s ease-out;
-}
-
-// Responsive typography
-@media (max-width: 768px) {
-  h1 {
-    font-size: 2.5rem;
-  }
-  
-  h2 {
-    font-size: 2rem;
-  }
-  
-  h3 {
-    font-size: 1.6rem;
-  }
-  
-  .btn {
-    font-size: 0.9rem;
-    padding: 10px 24px;
-  }
 }

@@ -1,0 +1,199 @@
+<!-- ==================== 2 o 3 productos: tabla ==================== -->
+<ng-container *ngIf="columnas.length >= 2; else vacio">
+  <section class="pagina-header">
+    <div>
+      <p class="eyebrow">Comparador</p>
+      <h1 id="comparar-titulo">Lado a<br /><em>lado.</em></h1>
+    </div>
+    <div class="pagina-resumen">
+      <p>Concentración, familia olfativa, notas y precio de {{ columnas.length === 2 ? 'tus dos' : 'tus tres' }} fragancias, en una sola vista.
+        Las notas que comparten aparecen resaltadas.</p>
+      <div class="pagina-acciones">
+        <a class="text-link" routerLink="/productos" *ngIf="columnas.length < maximo">Agregar otra fragancia</a>
+        <button type="button" class="text-link" (click)="limpiar()">Limpiar comparación</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="comparacion">
+    <p class="desliza" aria-hidden="true">Desliza para ver todas
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+    </p>
+
+    <div class="tabla-scroll" role="region" aria-labelledby="comparar-titulo" tabindex="0">
+      <table class="tabla" [class.con-hueco]="huecos.length">
+        <caption class="sr-only">Comparación de {{ columnas.length }} fragancias</caption>
+        <thead>
+          <tr>
+            <td class="esquina">
+              <span class="leyenda" *ngIf="notasComunes.size"><i aria-hidden="true"></i>Nota en común</span>
+            </td>
+            <th scope="col" *ngFor="let c of columnas; trackBy: porId">
+              <div class="producto">
+                <button type="button" class="quitar" (click)="quitar(c)" [attr.aria-label]="'Quitar ' + c.nombre + ' de la comparación'">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+                </button>
+                <a class="producto-art" [routerLink]="['/productos-detalle', c.id]" tabindex="-1" aria-hidden="true">
+                  <img [src]="c.linkDocumento" alt="" loading="lazy" (error)="onImagenError($event)" />
+                  <span class="art-fallback">{{ c.nombre }}</span>
+                </a>
+                <span class="producto-marca" *ngIf="c.marca">{{ c.marca }}</span>
+                <a class="producto-nombre" [routerLink]="['/productos-detalle', c.id]">{{ c.nombre }}</a>
+              </div>
+            </th>
+            <td class="hueco" *ngFor="let _ of huecos">
+              <a routerLink="/productos" class="hueco-enlace">
+                <span aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+                </span>
+                Agrega otra fragancia
+              </a>
+            </td>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <th scope="row">Precio</th>
+            <td *ngFor="let c of columnas; trackBy: porId">
+              <strong class="precio">{{ c.precio | currency:'HNL ':'symbol':'1.0-2' }}</strong>
+              <span class="etiqueta" *ngIf="masEconomico === c.id">Más económico</span>
+            </td>
+            <td class="hueco" *ngFor="let _ of huecos"></td>
+          </tr>
+          <tr>
+            <th scope="row">Concentración</th>
+            <td *ngFor="let c of columnas; trackBy: porId">
+              <ng-container *ngTemplateOutlet="dato; context: { $implicit: c, valor: c.datos?.concentracion }"></ng-container>
+            </td>
+            <td class="hueco" *ngFor="let _ of huecos"></td>
+          </tr>
+          <tr>
+            <th scope="row">Familia olfativa</th>
+            <td *ngFor="let c of columnas; trackBy: porId">
+              <ng-container *ngTemplateOutlet="dato; context: { $implicit: c, valor: c.datos?.familia }"></ng-container>
+            </td>
+            <td class="hueco" *ngFor="let _ of huecos"></td>
+          </tr>
+          <tr>
+            <th scope="row">Género</th>
+            <td *ngFor="let c of columnas; trackBy: porId">
+              <ng-container *ngTemplateOutlet="dato; context: { $implicit: c, valor: c.datos?.genero }"></ng-container>
+            </td>
+            <td class="hueco" *ngFor="let _ of huecos"></td>
+          </tr>
+          <tr>
+            <th scope="row">Lanzamiento</th>
+            <td *ngFor="let c of columnas; trackBy: porId">
+              <ng-container *ngTemplateOutlet="dato; context: { $implicit: c, valor: c.datos?.anio }"></ng-container>
+            </td>
+            <td class="hueco" *ngFor="let _ of huecos"></td>
+          </tr>
+          <tr>
+            <th scope="row">Notas principales</th>
+            <td *ngFor="let c of columnas; trackBy: porId">
+              <ul class="notas" *ngIf="c.datos?.notas?.length; else sinNotas">
+                <li *ngFor="let nota of c.datos?.notas" [class.comun]="esComun(nota)">
+                  {{ nota }}<span class="sr-only" *ngIf="esComun(nota)"> (en común)</span>
+                </li>
+              </ul>
+              <ng-template #sinNotas>
+                <ng-container *ngTemplateOutlet="dato; context: { $implicit: c, valor: null }"></ng-container>
+              </ng-template>
+            </td>
+            <td class="hueco" *ngFor="let _ of huecos"></td>
+          </tr>
+          <tr *ngIf="hayRating">
+            <th scope="row">Calificación</th>
+            <td *ngFor="let c of columnas; trackBy: porId">
+              <span class="estrellas" *ngIf="c.datos?.rating as rating; else sinDato" role="img" [attr.aria-label]="rating + ' de 5 estrellas'">
+                <span *ngFor="let e of estrellas" [class.llena]="e <= rating" aria-hidden="true">★</span>
+              </span>
+            </td>
+            <td class="hueco" *ngFor="let _ of huecos"></td>
+          </tr>
+          <tr class="fila-acciones">
+            <th scope="row"><span class="sr-only">Comprar</span></th>
+            <td *ngFor="let c of columnas; trackBy: porId">
+              <button type="button" class="add-button" (click)="agregarALaBolsa(c)"
+                [attr.aria-label]="'Añadir ' + c.nombre + ' a la bolsa'">
+                <ng-container *ngIf="!agregados.has(c.id); else agregado">Añadir a la bolsa <span aria-hidden="true">+</span></ng-container>
+                <ng-template #agregado>Añadido <span aria-hidden="true">✓</span></ng-template>
+              </button>
+            </td>
+            <td class="hueco" *ngFor="let _ of huecos"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Celda de dato: muestra el valor, "Cargando…" o un guion -->
+  <ng-template #dato let-c let-valor="valor">
+    <span class="cargando" *ngIf="c.estado === 'cargando'">Cargando…</span>
+    <span class="sin-dato" *ngIf="c.estado !== 'cargando' && !valor">
+      <span aria-hidden="true">—</span><span class="sr-only">Sin dato</span>
+    </span>
+    <span *ngIf="c.estado !== 'cargando' && valor">{{ valor }}</span>
+  </ng-template>
+  <ng-template #sinDato>
+    <span class="sin-dato"><span aria-hidden="true">—</span><span class="sr-only">Sin dato</span></span>
+  </ng-template>
+</ng-container>
+
+<!-- ==================== 0 o 1 producto: cómo agregar ==================== -->
+<ng-template #vacio>
+  <section class="vacio">
+    <div class="vacio-copy">
+      <p class="eyebrow">Comparador</p>
+      <h1>Compara hasta<br /><em>tres fragancias.</em></h1>
+      <p class="vacio-texto" *ngIf="!columnas.length">Elige dos o tres perfumes y míralos lado a lado: concentración, familia olfativa, notas y precio.</p>
+      <p class="vacio-texto" *ngIf="columnas.length === 1">Ya elegiste <strong>{{ columnas[0].nombre }}</strong>. Agrega al menos una fragancia más para compararlas.</p>
+
+      <ol class="pasos">
+        <li><span>01</span><div><strong>Explora la colección</strong><p>Desde el catálogo, tus favoritos o el resultado del test olfativo.</p></div></li>
+        <li>
+          <span>02</span>
+          <div>
+            <strong>Toca el ícono de comparar
+              <i class="icono-comparar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4" /><path d="M4 7h16" /><path d="m16 21 4-4-4-4" /><path d="M20 17H4" /></svg></i>
+            </strong>
+            <p>Está en la esquina de cada tarjeta y en la ficha de cada perfume.</p>
+          </div>
+        </li>
+        <li><span>03</span><div><strong>Vuelve aquí</strong><p>Desde la barra que aparece abajo, o con el botón Comparar.</p></div></li>
+      </ol>
+
+      <div class="vacio-acciones">
+        <a class="button button-dark" routerLink="/productos">Ir a la colección
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+        </a>
+        <a class="text-link" routerLink="/favoritos" *ngIf="hayFavoritos">Ver mis favoritos</a>
+        <a class="text-link" routerLink="/test-olfativo" *ngIf="!hayFavoritos">Hacer el test olfativo</a>
+      </div>
+    </div>
+
+    <!-- Tres casillas: la elegida (si hay) y las libres -->
+    <ul class="casillas" aria-label="Fragancias elegidas para comparar">
+      <li class="casilla llena" *ngFor="let c of columnas; trackBy: porId">
+        <button type="button" class="quitar" (click)="quitar(c)" [attr.aria-label]="'Quitar ' + c.nombre + ' de la comparación'">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+        <a [routerLink]="['/productos-detalle', c.id]" class="casilla-enlace">
+          <span class="casilla-art">
+            <img [src]="c.linkDocumento" alt="" loading="lazy" (error)="onImagenError($event)" />
+            <span class="art-fallback" aria-hidden="true">{{ c.nombre }}</span>
+          </span>
+          <span class="casilla-marca" *ngIf="c.marca">{{ c.marca }}</span>
+          <span class="casilla-nombre">{{ c.nombre }}</span>
+        </a>
+      </li>
+      <li class="casilla libre" *ngFor="let _ of huecos; let i = index" aria-hidden="true">
+        <span class="casilla-numero">{{ columnas.length + i + 1 | number:'2.0-0' }}</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+      </li>
+    </ul>
+  </section>
+
+  <app-vistos-recientemente></app-vistos-recientemente>
+</ng-template>

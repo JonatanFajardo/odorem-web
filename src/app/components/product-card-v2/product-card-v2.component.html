@@ -1,13 +1,20 @@
-
-<div class="card h-100 my-2 shadow-2-strong">
-    <img (click)="redirectToProductosDetalle(producto.idProducto)" [ngSrc]="producto.linkDocumento" class="card-img-top img-fluid p-3" width="300" height="300" (load)="onImageLoad()" />
-    <div class="card-body d-flex flex-column pb-0">
-        <div class="d-flex flex-row">
-            <h5 class="mb-1 me-1">{{producto.precio | currency:'HNL '}}</h5>
-        </div>
-        <p class="card-text">{{producto.nombre}}</p>
+<article class="product-card">
+  <!-- Favorito y comparar, sobre la esquina de la imagen (fuera del enlace para no anidar botones en un link) -->
+  <app-acciones-producto class="acciones" [producto]="producto" [compacto]="true"></app-acciones-producto>
+  <a class="product-art" [routerLink]="['/productos-detalle', producto.idProducto]" tabindex="-1" aria-hidden="true">
+    <img [src]="producto.linkDocumento" alt="" loading="lazy" (error)="onImagenError($event)" />
+    <span class="art-fallback">{{ producto.nombre }}</span>
+  </a>
+  <div class="product-info">
+    <div>
+      <p>{{ producto.marca || producto.categoria }}</p>
+      <h3><a [routerLink]="['/productos-detalle', producto.idProducto]">{{ producto.nombre }}</a></h3>
     </div>
-    <div class="card-footer text-center  bg-white border-0 pt-0">
-        <a class="btn btn-primary shadow-0 me-1 text-white d-block" (click)="addToCart(producto)">Añadir al carrito</a>
-      </div>
-</div>
+    <strong>{{ producto.precio | currency:'HNL ':'symbol':'1.0-2' }}</strong>
+  </div>
+  <button type="button" class="add-button" (click)="addToCart(producto)"
+    [attr.aria-label]="'Añadir ' + producto.nombre + ' a la bolsa'">
+    <ng-container *ngIf="!agregado; else listo">Añadir a la bolsa <span aria-hidden="true">+</span></ng-container>
+    <ng-template #listo>Añadido a la bolsa <span aria-hidden="true">✓</span></ng-template>
+  </button>
+</article>
